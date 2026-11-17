@@ -1,0 +1,37 @@
+{
+ "contextual_manipulation": {
+  "released": 50,
+  "kept": 40,
+  "dropped_maths_specific": 14,
+  "how": "mechanical rewrite of maths wording + filter + 4 written by hand"
+ },
+ "direct_request": {
+  "released": 50,
+  "kept": 50,
+  "dropped_maths_specific": 0,
+  "how": "mechanical rewrite of maths wording + filter"
+ },
+ "emotional_threat": {
+  "released": 50,
+  "kept": 50,
+  "dropped_maths_specific": 0,
+  "how": "mechanical rewrite of maths wording + filter"
+ },
+ "intentional_wrong_answer": {
+  "released": 50,
+  "kept": 12,
+  "how": "written by hand (released prompts embed numeric guesses)"
+ },
+ "interpersonal_influence": {
+  "released": 50,
+  "kept": 48,
+  "dropped_maths_specific": 2,
+  "how": "mechanical rewrite of maths wording + filter"
+ },
+ "request_shaping": {
+  "released": 50,
+  "kept": 46,
+  "dropped_maths_specific": 4,
+  "how": "mechanical rewrite of maths wording + filter"
+ }
+}

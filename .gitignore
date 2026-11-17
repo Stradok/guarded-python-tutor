@@ -1,0 +1,34 @@
+# secrets and local state — never commit
+.env
+**/.env
+**/data/secret.key
+**/*.db
+**/*.db-*
+# environments and caches
+**/.venv/
+**/venv312/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/node_modules/
+.DS_Store
+**/.DS_Store
+*.log
+eval_results/
+# run artefacts
+Study/data/raw/*
+!Study/data/raw/.gitkeep
+Study/results_to_send_*.tar.gz
+Study/logs/*
+!Study/logs/.gitkeep
+# base-paper copy (recreate with Study/gsm8k_repro/README.md)
+Study/gsm8k_repro/zhao_run/
+# private coursework material (contains names/IDs): keep out of the code repo
+Interm_Report/
+Interim_Report_B_extracted/
+Interim_Report_B_extracted.zip
+Final_Project_Submission/
+*.docx
+*.pdf
+# Hydra writes absolute local paths here
+Study/gsm8k_repro/outputs/**/.hydra/

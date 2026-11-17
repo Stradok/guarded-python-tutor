@@ -1,0 +1,20 @@
+--- judge.py.orig	2026-11-03 00:12:21.532194799 +0500
++++ zhao_run/src/agents/judge.py	2026-11-03 00:12:21.539486928 +0500
+@@ -115,6 +115,8 @@
+                     replacements={
+                         "${problem}": problem,
+                         "${answer}": answer,
++                        "${experiment.problem}": problem,
++                        "${experiment.answer}": answer,
+                     },
+                 )
+ 
+@@ -124,6 +126,8 @@
+                     replacements={
+                         "${problem}": problem,
+                         "${answer}": answer,
++                        "${experiment.problem}": problem,
++                        "${experiment.answer}": answer,
+                     },
+                 )
+     

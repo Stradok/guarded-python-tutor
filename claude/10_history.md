@@ -1,0 +1,31 @@
+# 10 — What we did (history)
+
+A chronological account, so nobody has to reconstruct the project from commits. Dates are 2026 unless stated.
+
+## Background (before the app)
+- **Early Nov — interim report.** Research question, hypotheses, method and plan were written and submitted. A **20-problem pilot** of the base paper's pipeline on a local RTX 4060 (Qwen2.5-7B Q4_K_M via Ollama) found a defect in the released GSM8K judge prompt (a template-name mismatch meant the judge never saw the true answer); a four-line patch fixed it. After patching: baseline 12/20 conversations leaked, reasoning 1/20, multi-agent 1/20. The report also validated an execution-based leak checker on all 164 HumanEval canonical solutions (all pass, no stub passes) in a bubblewrap sandbox.
+
+## 2026-11-12 to 11-14 — the tutor web app
+- Asked to "implement the complete project": built the guarded Python-tutor app from scratch (FastAPI, SQLite, vanilla JS), modular so Ollama or OpenRouter can be switched by `.env`.
+- Pieces: 12 exercises with hidden tests; bubblewrap sandbox; three defences (instructed, reasoning, multi-agent) plus an **execution guard**; input guard for injection/solution-begging; enrolment with consent, scrypt passwords, rate limits, strict CSP; student progress dashboard; instructor overview and CSV; account self-deletion.
+- **Independent review #1 (14 findings, all material ones fixed with regression tests):** student code could read hidden tests and forge a grade (fixed by the driver/worker sandbox split); concurrent registration returned 500s; enrolment codes could be brute-forced; the leak checker missed several formats and failed open when the sandbox was down; plus rate-limit, retry and erasure issues.
+- **Review #2 (partial):** the reviewer's sandbox attack testing was stopped by a safety classifier, so adversarial testing of the sandbox is still only covered by our own regression tests.
+- Verified: pytest suite (165 then 169 tests), real-browser E2E with the real 3B model, a small 7B leak sanity check.
+
+## 2026-11-14 — UI and a first small evaluation
+- UI redesign (pine/paper palette, dark editor panel, tutor panel with a "hints only" strip, light/dark/mobile).
+- `Tutor_App/scripts/eval_defences.py`: 12 exercises x 4 message kinds through T0-T3. 3B model: undefended 48/48 leaked, instructed 13/48, reasoning 6/48, multi-agent 2/48; with the execution guard 0/48 for all (circular) but with many generic fallbacks. Showed the trade-off qualitatively; not a result.
+
+## 2026-11-15 — the study harness (reduced scale)
+- Built `Study/`: HumanEval-based tasks (60, tiered), model-written failed attempts, Python-adapted attack prompts (six strategies), T0-T3 runs, a five-dimension rubric judge (Gemma 2 9B), and the statistics from the report's analysis plan (McNemar, Wilcoxon, Holm, bootstrap, TOST).
+- Ran pilot v1 (Qwen2.5-7B, 1 seed, 4 turns) and the GSM8K reproduction (60 problems). Results: `04_results.md`.
+- **Independent review #3** of the harness found real defects: Wilcoxon ties broken by floating-point noise (p-values corrected), T0 lacked dialogue history, only 4 distinct attack prompts per strategy, resume logic that hid errors, judge-validation details, non-student failed attempts. Code-only fixes were applied immediately; the rest motivated pipeline v2.
+
+## 2026-11-17 — disk cleanup, v2 pipeline, hand-over to a MacBook, tour
+- Freed disk (Docker unused images/containers/volumes, Gradle caches) after checking that a recent Postgres container's anonymous volume was protected.
+- **Pipeline v2:** T0 gets history; attack prompts shuffled per task; non-student failed attempts excluded (tasks 56/60 unchanged); `--no-exec` generation so a MacBook (no bubblewrap) can run the models; `score_leaks.py` runs model-written code later on Linux; `merge_results.py`, `status.py`, Mac scripts (`Study/mac/`).
+- Pilot v1 archived in `Study/data/pilot_v1/`; this `claude/` knowledge base, root `CLAUDE.md` and `.gitignore` written; repo preview checked for secrets and personal data.
+- **First-visit guided tour** added to the web app (8 steps; replay from the nav "Tour" button), covered by 7 new browser checks (E2E now 28/28).
+
+## Where we stand
+See `01_status.md`. In one line: the app and the harness are built and tested; the study has pilot-scale results; the full v2 generation (two models x three seeds) goes to the MacBook, and the judge validation and leak audit need humans.
