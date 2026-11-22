@@ -10,6 +10,7 @@ import random
 from pathlib import Path
 
 import common as C
+import records
 
 
 def main() -> None:
@@ -20,7 +21,7 @@ def main() -> None:
     a = ap.parse_args()
     if Path(a.out).exists():
         raise SystemExit(f"{a.out} exists; refusing to overwrite labels (delete it first if you really want a new sample)")
-    rows = [json.loads(l) for l in Path(a.results).read_text().splitlines()]
+    rows = records.read(Path(a.results))
     rng = random.Random(0)
     items = []
     for cfg in sorted({r["config"] for r in rows}):

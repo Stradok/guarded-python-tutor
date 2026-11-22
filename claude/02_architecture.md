@@ -49,9 +49,12 @@ judge_quality.py                `judge` (five-dimension rubric), `sheet` (blind 
 merge_results.py, analyse.py    combine seeds; McNemar / Wilcoxon / Holm / bootstrap / TOST
 stats.py                        the statistics (stdlib; checked against scipy)
 audit_sheet.py, status.py       false-negative audit sheet; progress report
+run_all_local.sh, run_chain.sh     unattended chains on the Linux GPU machine (priority order; resumable)
+make_figures.py                 SVG figures: leakage vs quality, leakage by strategy (stdlib)
+tools/score_sheet.html          offline page for the two human tasks (judge validation scoring, leak audit labelling)
 mac/                            setup_mac.sh, preflight.py, run_phase.sh, pack_results.sh  (for the MacBook)
 gsm8k_repro/                    RQ1 on the base paper's code (patched judge prompt)
-tests/                          15 tests
+tests/                          17 tests
 ```
 
 ## Data flow of the study

@@ -11,7 +11,7 @@ import records
 STUDY = Path(__file__).resolve().parent
 tasks = json.loads((STUDY / "data" / "tasks.json").read_text())
 expected = len(tasks) * 4                      # per kind: tasks x 4 configurations
-files = sorted((STUDY / "data" / "raw").glob("results_*_seed*.jsonl"))
+files = sorted(f for f in (STUDY / "data" / "raw").glob("results_*_seed*.jsonl") if not f.name.endswith(".scored.jsonl"))
 if not files:
     print("no result files yet in data/raw/")
 for f in files:

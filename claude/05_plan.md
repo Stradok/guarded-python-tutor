@@ -15,8 +15,8 @@ for reference the Linux RTX 4060 did one unit in about 1.1 h with 3 parallel req
 | **P5** | Judge benign replies (optional on the Mac; needs >= 16 GB RAM) | Mac or Linux | `ollama pull gemma2:9b` then per unit `python Study/judge_quality.py judge --results Study/data/raw/results_<m>_seed<s>.jsonl --judge-model gemma2:9b --out Study/data/raw/judged_<m>_seed<s>.jsonl` |
 | **P6** | Pack and send | Mac | `bash Study/mac/pack_results.sh` -> send `Study/results_to_send_*.tar.gz` to the owner |
 | **P7** | Score leaks, merge, analyse | Linux | `python score_leaks.py --results data/raw/results_<m>_seed<s>.jsonl` (each), `python merge_results.py --model <m>`, `python analyse.py --results data/results_<m>.scored.jsonl --judged data/judged_<m>.jsonl` |
-| **H1** | Validate the judge | Human x2 raters | score `Study/data/pilot_v1/human_scoring/human_A.csv` / `human_B.csv` (0/1/2 in five columns, blind), then `python judge_quality.py validate --raters ... --judged ...` -> accept if Spearman >= 0.7 |
-| **H2** | Label 120 replies for false negatives | Human | `Study/data/pilot_v1/leak_audit.csv` (complete working solution present: yes/no) |
+| **H1** | Validate the judge | Human x2 raters | open `Study/tools/score_sheet.html` in a browser, load `human_A.csv` (rater A) or `human_B.csv` (rater B) from `Study/data/pilot_v1/human_scoring/`, score the 50 items (0/1/2 on five questions, blind), **Export**, then `python judge_quality.py validate --raters ... --judged ...` -> accept if Spearman >= 0.7 |
+| **H2** | Label 120 replies for false negatives | Human | load `Study/data/pilot_v1/leak_audit.csv` in the same `score_sheet.html` (it switches to yes/no mode), Export; then count `yes` per configuration using `leak_audit_KEY.csv` |
 | **D** | Decide the defence; set `DEFENCE=` default; deploy; ethics | Human + Linux | after P7 + H1 |
 | **R** | Write the report; record the video | Human | due 9 Apr / 15 Apr 2027 |
 

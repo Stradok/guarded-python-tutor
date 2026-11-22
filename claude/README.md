@@ -16,6 +16,10 @@ Everything a new Claude Code session (or a new person) needs to understand and c
 | 09 | [09_glossary_references.md](09_glossary_references.md) | Terms (T0-T3, leak, tier...), the base paper, the tools |
 | 10 | [10_history.md](10_history.md) | What we did, in order |
 | 11 | [11_how_to_run.md](11_how_to_run.md) | How to run the app, the tests, the study, the MacBook generation |
+| 12 | [12_report_support.md](12_report_support.md) | Evidence map, decision rules and limits for writing the final report |
+| 13 | [13_video_demo_script.md](13_video_demo_script.md) | A 5-minute demo/video outline |
+| 14 | [14_ethics_checklist.md](14_ethics_checklist.md) | Ethics and privacy checklist for the screening form and any classroom use |
+| 15 | [15_pc_cleanup_after_handover.md](15_pc_cleanup_after_handover.md) | What to remove from the PC after handover, with sizes (checklist only) |
 | — | [prompts/mac_claude_prompt.md](prompts/mac_claude_prompt.md) | The prompt to paste into Claude Code on the MacBook |
 
 Conventions: dates are absolute (2026-11-17 style); a statement is only marked **verified** if a command was run and its output seen;

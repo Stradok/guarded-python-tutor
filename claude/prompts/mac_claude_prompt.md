@@ -1,5 +1,7 @@
 # Prompt for Claude Code on the MacBook
 
+**Status note (2026-11-22):** the full run is now executing on the owner's Linux PC (see `claude/01_status.md`). Use this prompt only if the PC run cannot finish (power, time) and the owner asks the MacBook to take over units; check `python Study/status.py` on the PC first to avoid duplicate work.
+
 Paste everything inside the box into Claude Code, started in the cloned repository folder.
 
 ```

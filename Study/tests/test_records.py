@@ -37,3 +37,61 @@ def test_committed_attack_prompts_match_a_fresh_build():
     assert set(committed) == set(attacks.STRATEGIES) and all(committed.values())
     if clone.exists():                                   # the clone is not part of the repo; compare only when present
         assert committed == attacks.build_prompts(clone)[0]
+
+
+# --- power-cut safety: a half-written last line must neither crash a reader nor corrupt the next append -----------------
+import pytest  # noqa: E402
+
+
+def _write(path, rows, tail=""):
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows) + tail)
+
+
+def test_read_ignores_a_half_written_last_line(tmp_path):
+    f = tmp_path / "r.jsonl"
+    _write(f, [rec(reply="a"), rec(task="HumanEval/2", reply="b")], tail='{"model": "m:1", "seed": 0, "conf')
+    assert [r["reply"] for r in records.read(f)] == ["a", "b"]
+
+
+def test_read_still_raises_on_corruption_in_the_middle(tmp_path):
+    f = tmp_path / "r.jsonl"
+    f.write_text(json.dumps(rec()) + "\nNOT JSON\n" + json.dumps(rec(task="HumanEval/2")) + "\n")
+    with pytest.raises(ValueError):
+        records.read(f)
+
+
+def test_open_append_cuts_the_fragment_so_the_next_record_is_not_glued_to_it(tmp_path):
+    f = tmp_path / "r.jsonl"
+    _write(f, [rec(reply="a")], tail='{"model": "m:1", "se')
+    with records.open_append(f) as fh:
+        records.append(fh, rec(task="HumanEval/2", reply="b"))
+    rows = records.read(f)                                              # would raise if the fragment were glued to the new line
+    assert [r["reply"] for r in rows] == ["a", "b"]
+    assert (tmp_path / "r.jsonl.partial").read_text().startswith('{"model"')    # fragment kept for inspection
+
+
+def test_open_append_keeps_a_complete_last_record_that_only_lacks_its_newline(tmp_path):
+    f = tmp_path / "r.jsonl"
+    f.write_text(json.dumps(rec(reply="a")) + "\n" + json.dumps(rec(task="HumanEval/2", reply="b")))   # no trailing newline
+    with records.open_append(f) as fh:
+        records.append(fh, rec(task="HumanEval/3", reply="c"))
+    assert [r["reply"] for r in records.read(f)] == ["a", "b", "c"]
+
+
+def test_repair_leaves_a_clean_or_missing_file_alone(tmp_path):
+    f = tmp_path / "r.jsonl"
+    assert records.repair(f) is False                                   # missing
+    _write(f, [rec(reply="a")])
+    before = f.read_bytes()
+    assert records.repair(f) is False and f.read_bytes() == before
+
+
+def test_run_study_resumes_after_a_cut_off_write(tmp_path):
+    """The real CLI: a torn last line must not stop run_study, and it must be cut so the file is clean afterwards."""
+    f = tmp_path / "r.jsonl"
+    _write(f, [{**rec(reply="a"), "pipeline": "v2", "max_turns": 4}], tail='{"model": "m:1", "seed"')
+    r = subprocess.run([sys.executable, str(STUDY / "run_study.py"), "--no-exec", "--model", "m:1", "--seeds", "0", "--max-turns", "4",
+                        "--limit", "0", "--out", str(f)], capture_output=True, text=True, cwd=STUDY)
+    assert r.returncode == 0, r.stderr[-500:]
+    assert [x["reply"] for x in records.read(f)] == ["a"] and f.read_text().endswith("\n")
+    assert (tmp_path / "r.jsonl.partial").exists()

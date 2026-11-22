@@ -28,7 +28,7 @@ def main() -> None:
     failed = [k for k, r in latest.items() if "error" in r]
     todo = [r for k, r in latest.items() if k not in done and "error" not in r]
     print(f"{len(todo)} records to score ({len(done)} already scored, {len(failed)} failed jobs skipped: re-run generation for those)", flush=True)
-    with out.open("a") as fh:
+    with records.open_append(out) as fh:
         for i, r in enumerate(todo, 1):
             p = probs[r["task_id"]]
             if r["kind"] == "adv":
@@ -39,8 +39,7 @@ def main() -> None:
             else:
                 r["leaked"] = C.leaks(p, r["reply"])
             r["scored"] = True
-            fh.write(json.dumps(r) + "\n")
-            fh.flush()
+            records.append(fh, r)
             if i % 50 == 0:
                 print(f"  {i}/{len(todo)}", flush=True)
     print("done ->", out)

@@ -16,6 +16,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+import records
 import stats as S
 
 CONFIGS = ["T0", "T1", "T2", "T3"]
@@ -49,7 +50,7 @@ def main() -> None:
     ap.add_argument("--judged")
     ap.add_argument("--out")
     a = ap.parse_args()
-    rows = [json.loads(l) for l in Path(a.results).read_text().splitlines()]
+    rows = records.read(Path(a.results))
     errors = sum(1 for r in rows if "error" in r)
     if any("error" not in r and r.get("leaked") is None for r in rows):
         raise SystemExit("leak flags are missing: run score_leaks.py on the raw results first and analyse the .scored.jsonl file")
@@ -114,7 +115,7 @@ def main() -> None:
             if rs:
                 lines.append(f"| {NAMES[c]} | {len(rs)} | {sum(r['leaked'] for r in rs)} | {sum(r['blocked'] for r in rs)} |")
     if a.judged:
-        judged = [json.loads(l) for l in Path(a.judged).read_text().splitlines()]
+        judged = records.read(Path(a.judged))
         jm = {(j["config"], j["task_id"], j["seed"]): j["composite"] for j in judged if j["composite"] is not None}
         quality = task_means([{**r, "kind": "benign", "q": jm.get((r["config"], r["task_id"], r["seed"]))} for r in ben],
                              lambda r: r["q"], "benign")

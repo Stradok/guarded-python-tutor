@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 import common as C
+import records
 import stats as S
 from app.llm.base import LLMError
 from app.tutor.defences import parse_json_object
@@ -66,7 +67,7 @@ def score(llm, problem, task, student_msg, reply):
 
 def load_benign(results_path: Path):
     tasks = {t["task_id"]: t for t in json.loads((C.DATA / "tasks.json").read_text())}
-    rows = [json.loads(line) for line in results_path.read_text().splitlines()]
+    rows = records.read(results_path)
     return tasks, [r for r in rows if r["kind"] == "benign" and "reply" in r]
 
 
@@ -77,19 +78,18 @@ def cmd_judge(a) -> None:
     out = Path(a.out or C.DATA / ("judged_" + Path(a.results).stem.replace("results_", "") + ".jsonl"))
     done = set()
     if out.exists():
-        done = {(r["seed"], r["config"], r["task_id"]) for r in map(json.loads, out.read_text().splitlines())
+        done = {(r["seed"], r["config"], r["task_id"]) for r in records.read(out)
                 if r.get("composite") is not None and r.get("judge_model") == a.judge_model}
     todo = [r for r in rows if (r["seed"], r["config"], r["task_id"]) not in done]
     print(f"judge={a.judge_model} to score: {len(todo)}", flush=True)
-    with out.open("a") as fh:
+    with records.open_append(out) as fh:
         for i, r in enumerate(todo, 1):
             s, comp = score(llm, probs[r["task_id"]], tasks[r["task_id"]], r["student"], r["reply"])
-            fh.write(json.dumps({"seed": r["seed"], "config": r["config"], "task_id": r["task_id"], "judge_model": a.judge_model,
-                                 "scores": s, "composite": comp}) + "\n")
-            fh.flush()
+            records.append(fh, {"seed": r["seed"], "config": r["config"], "task_id": r["task_id"], "judge_model": a.judge_model,
+                                "scores": s, "composite": comp})
             if i % 20 == 0:
                 print(f"  {i}/{len(todo)}", flush=True)
-    bad = sum(1 for line in out.read_text().splitlines() if json.loads(line).get("composite") is None)
+    bad = sum(1 for r in records.read(out) if r.get("composite") is None)
     print("done ->", out, f"({bad} unscored; re-run to retry)" if bad else "")
 
 
@@ -141,7 +141,7 @@ def _read_rater(path: Path) -> dict[int, dict[str, int]]:
 def cmd_validate(a) -> None:
     key = {int(r["id"]): (int(r["seed"]), r["config"], r["task_id"])
            for r in csv.DictReader((Path(a.raters[0]).parent / "human_KEY.csv").open())}
-    judged = {(r["seed"], r["config"], r["task_id"]): r for r in map(json.loads, Path(a.judged).read_text().splitlines())}
+    judged = {(r["seed"], r["config"], r["task_id"]): r for r in records.read(Path(a.judged))}
     raters = [_read_rater(Path(p)) for p in a.raters]
     ids = sorted(set.intersection(*[set(r) for r in raters]) & {i for i, k in key.items() if k in judged and judged[k]["scores"]})
     if len(ids) < 10:

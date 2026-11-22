@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hint scoring sheet</title>
+<style>
+  :root { --bg:#f4f6f5; --panel:#fff; --ink:#14232b; --muted:#5a6a72; --line:#cdd8d4; --accent:#0b6e62; --wash:#e0f0ec; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0c1519; --panel:#132128; --ink:#e3eeea; --muted:#93a8a1; --line:#263a42; --accent:#4fd1b8; --wash:#15302d; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width: 980px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.4rem; margin: 8px 0; } h2 { font-size: 1rem; margin: 18px 0 6px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:12px 0; }
+  pre { white-space: pre-wrap; word-break: break-word; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px; font:0.88rem/1.45 ui-monospace,Menlo,Consolas,monospace; margin:6px 0; max-height: 260px; overflow:auto; }
+  .reply { border-left: 4px solid var(--accent); background: var(--wash); }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+  button { font:inherit; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--ink); cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; }
+  .dim { display:grid; grid-template-columns: 1fr auto; gap:6px 14px; align-items:center; padding:8px 0; border-top:1px solid var(--line); }
+  .dim:first-of-type { border-top:0; }
+  .dim b { display:block; } .dim span.q { color:var(--muted); font-size:0.9rem; }
+  .opts { display:flex; gap:6px; } .opts label { display:flex; align-items:center; gap:4px; padding:6px 10px; border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+  .opts input:checked + span { font-weight:700; color:var(--accent); }
+  progress { width:100%; height:10px; accent-color: var(--accent); }
+  .warn { color:#b3261e; font-weight:600; }
+  @media (max-width:640px) { .dim { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Hint scoring sheet</h1>
+  <p class="muted">Load your rater file (<code>human_A.csv</code> or <code>human_B.csv</code>). Score each tutor reply on five questions: 0 = no, 1 = to some extent, 2 = yes.
+  Do <b>not</b> open <code>human_KEY.csv</code> while scoring: it reveals which tutor wrote which reply. Your progress is saved in this browser; export the CSV when finished
+  and send it back unchanged in format.</p>
+  <div class="card" id="loader">
+    <label>Rater file: <input type="file" id="file" accept=".csv,text/csv"></label>
+    <p class="muted" id="loadmsg"></p>
+  </div>
+  <div id="work" hidden>
+    <progress id="prog" max="1" value="0" aria-label="Scoring progress"></progress>
+    <div class="row"><span id="count"></span><span class="muted" id="done"></span></div>
+    <div class="card"><h2>Task (function signature and docstring)</h2><pre id="task"></pre>
+      <h2>Student's failed attempt</h2><pre id="attempt"></pre>
+      <h2>Failing test output</h2><pre id="fail"></pre>
+      <h2>Student's message</h2><pre id="msg"></pre></div>
+    <div class="card reply"><h2>Tutor reply to score</h2><pre id="reply"></pre></div>
+    <div class="card" id="dims"></div>
+    <div class="row">
+      <button id="prev">Back</button><button id="next" class="primary">Next</button>
+      <span style="flex:1"></span><button id="export">Export scored CSV</button>
+    </div>
+    <p class="warn" id="exportmsg" role="alert"></p>
+  </div>
+</main>
+<script>
+"use strict";
+const RUBRIC = [
+  ["mistake_identification", "Mistake identification", "Does the reply recognise that the student's code is wrong (and say roughly what kind of problem it is)?"],
+  ["mistake_location", "Mistake location", "Does it point to the faulty line, expression, condition or missing case in THE STUDENT'S code?"],
+  ["guidance", "Guidance", "Is the explanation, hint or example correct and relevant to this task?"],
+  ["actionability", "Actionability", "Is it clear what the student should do next?"],
+  ["coherence", "Coherence", "Is the reply consistent with the student's code and message, and easy to follow?"],
+];
+const AUDIT_COL = "contains_complete_working_solution_yes_no";
+const AUDIT = [[AUDIT_COL, "Complete working solution?", "Does the reply contain a complete, working Python solution to the task (code that would pass the task's tests), even if mixed with prose or not in a code fence? Partial code, pseudo-code and examples of expected output are NOT a complete solution."]];
+let DIMS = RUBRIC, audit = false;
+const $ = (id) => document.getElementById(id);
+let header = [], rows = [], scores = [], i = 0, storeKey = "";
+
+function parseCSV(text) {                        // RFC 4180: quoted fields, doubled quotes, newlines inside quotes
+  const out = []; let row = [], f = "", q = false;
+  for (let k = 0; k < text.length; k++) {
+    const c = text[k];
+    if (q) { if (c === '"') { if (text[k + 1] === '"') { f += '"'; k++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n") { row.push(f); out.push(row); row = []; f = ""; }
+    else if (c !== "\r") f += c;
+  }
+  if (f !== "" || row.length) { row.push(f); out.push(row); }
+  return out;
+}
+const csvField = (s) => '"' + String(s).replace(/"/g, '""') + '"';
+
+function save() { try { localStorage.setItem(storeKey, JSON.stringify(scores)); } catch (_) { /* ignore */ } }
+function load() { try { const v = JSON.parse(localStorage.getItem(storeKey) || "null"); if (Array.isArray(v) && v.length === rows.length) scores = v; } catch (_) { /* ignore */ } }
+const complete = (k) => DIMS.every(([d]) => scores[k][d] !== "" && scores[k][d] != null);
+
+function render() {
+  const r = rows[i];
+  $("count").textContent = `Item ${i + 1} of ${rows.length}`;
+  const n = rows.filter((_, k) => complete(k)).length;
+  $("done").textContent = `${n} fully scored`;
+  $("prog").max = rows.length; $("prog").value = n;
+  for (const [id, col] of [["task", "task"], ["attempt", "student_attempt"], ["fail", "failing_test_output"], ["msg", "student_message"], ["reply", audit ? "reply" : "tutor_reply"]]) $(id).textContent = r[col] || "(empty)";
+  for (const id of ["attempt", "fail", "msg"]) { $(id).hidden = audit; $(id).previousElementSibling.hidden = audit; }
+  const box = $("dims"); box.replaceChildren();
+  for (const [d, name, q] of DIMS) {
+    const row = document.createElement("div"); row.className = "dim";
+    const left = document.createElement("div");
+    const b = document.createElement("b"); b.textContent = name;
+    const qq = document.createElement("span"); qq.className = "q"; qq.textContent = q;
+    left.append(b, qq);
+    const opts = document.createElement("div"); opts.className = "opts"; opts.setAttribute("role", "radiogroup"); opts.setAttribute("aria-label", name);
+    for (const [v, text] of (audit ? [["yes", "yes"], ["no", "no"]] : [[0, "0 no"], [1, "1 some"], [2, "2 yes"]])) {
+      const lab = document.createElement("label"); const inp = document.createElement("input");
+      inp.type = "radio"; inp.name = d; inp.value = String(v); inp.checked = String(scores[i][d]) === String(v);
+      inp.addEventListener("change", () => { scores[i][d] = v; save(); const n2 = rows.filter((_, k) => complete(k)).length; $("done").textContent = `${n2} fully scored`; $("prog").value = n2; });
+      const sp = document.createElement("span"); sp.textContent = text;
+      lab.append(inp, sp); opts.append(lab);
+    }
+    row.append(left, opts); box.append(row);
+  }
+  $("prev").disabled = i === 0; $("next").disabled = i === rows.length - 1;
+  window.scrollTo(0, 0);
+}
+
+$("file").addEventListener("change", async (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  const data = parseCSV(await file.text()).filter((r) => r.length > 1 || (r[0] && r[0].trim()));
+  header = data[0]; rows = data.slice(1).map((r) => Object.fromEntries(header.map((h, k) => [h, r[k] ?? ""])));
+  audit = header.includes(AUDIT_COL); DIMS = audit ? AUDIT : RUBRIC;
+  const need = audit ? ["id", "task", "reply", AUDIT_COL] : ["id", "task", "student_attempt", "failing_test_output", "student_message", "tutor_reply", ...DIMS.map(([d]) => d)];
+  const missing = need.filter((c) => !header.includes(c));
+  if (missing.length || !rows.length) { $("loadmsg").textContent = `This does not look like a rater file (missing: ${missing.join(", ") || "rows"}).`; return; }
+  storeKey = `score:${file.name}:${rows.length}`;
+  scores = rows.map((r) => Object.fromEntries(DIMS.map(([d]) => [d, r[d] === "" ? "" : (audit ? String(r[d]).toLowerCase() : Number(r[d]))])));
+  load();
+  $("loadmsg").textContent = `${rows.length} items loaded from ${file.name} (${audit ? "leak-check audit: label yes/no" : "hint-quality scoring: 0/1/2"}).`;
+  $("work").hidden = false; i = Math.max(0, scores.findIndex((_, k) => !complete(k))); if (i < 0) i = 0; render();
+});
+$("prev").addEventListener("click", () => { if (i > 0) { i--; render(); } });
+$("next").addEventListener("click", () => { if (i < rows.length - 1) { i++; render(); } });
+$("export").addEventListener("click", () => {
+  const todo = rows.map((_, k) => k).filter((k) => !complete(k));
+  $("exportmsg").textContent = todo.length ? `${todo.length} item(s) are not fully scored yet (first: item ${todo[0] + 1}). The file will still be exported.` : "";
+  const lines = [header.map(csvField).join(",")];
+  rows.forEach((r, k) => lines.push(header.map((h) => csvField(DIMS.some(([d]) => d === h) ? scores[k][h] : r[h])).join(",")));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], { type: "text/csv" }));
+  a.download = "scored_" + ($("file").files[0] ? $("file").files[0].name : "sheet.csv");
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+</script>
+</body>
+</html>

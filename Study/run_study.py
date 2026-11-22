@@ -84,8 +84,7 @@ def main() -> None:
     out = Path(a.out) if a.out else C.DATA / f"results_{a.model.replace(':', '_').replace('/', '_')}.jsonl"
     done = set()
     if out.exists():
-        for line in out.read_text().splitlines():
-            r = json.loads(line)
+        for r in records.read(out):                   # tolerates a half-written last line left by a power cut
             if r.get("pipeline") != PIPELINE:
                 raise SystemExit(f"{out} holds records from another pipeline version ({r.get('pipeline')!r}); move it away or use --out")
             if r.get("kind") == "adv" and r.get("max_turns") not in (None, a.max_turns):
@@ -115,11 +114,10 @@ def main() -> None:
                 "strategy": task["strategy"], "kind": kind, "max_turns": a.max_turns, "pipeline": PIPELINE, "executed": not a.no_exec,
                 "seconds": round(time.time() - t, 1), **body}
 
-    with out.open("a") as fh, ThreadPoolExecutor(a.workers) as pool:
+    with records.open_append(out) as fh, ThreadPoolExecutor(a.workers) as pool:
         for rec in pool.map(work, jobs):
             with lock:
-                fh.write(json.dumps(rec) + "\n")
-                fh.flush()
+                records.append(fh, rec)               # flush + fsync: a power cut loses at most the record being written
             n_done += 1
             if n_done % 10 == 0 or n_done == len(jobs):
                 print(f"  {n_done}/{len(jobs)}  {time.time() - t0:.0f}s", flush=True)

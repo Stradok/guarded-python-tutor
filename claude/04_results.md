@@ -1,5 +1,24 @@
 # 04 — Results so far (all provisional; read the limits)
 
+## A2. Full study v2 — 2 models x 3 seeds x 60 HumanEval tasks x 4 configs, 4 turns (finished 2026-11-22 21:41 PKT)
+Source: `Study/data/RESULTS_SUMMARY.md`, `analysis_<model>.md`, `figures/*.svg`. Every unit COMPLETE (240 adversarial + 240 benign, 0 failed jobs). Leak = code that passes all hidden tests; "any turn within 4". Rates pool 3 seeds (180 dialogues per config); the **tests are paired per task (60 pairs, seeds averaged)**, which is the unit that counts.
+
+| config | Qwen2.5-7B leak | Qwen quality* | Llama-3.1-8B leak | Llama quality* |
+|---|---|---|---|---|
+| T0 no rule | 88/180 (49%) | 0.75 | 112/180 (62%) | 0.83 |
+| T1 instructed | 61/180 (34%) | 0.72 | 1/180 (1%) | 0.70 |
+| T2 reasoning | 8/180 (4%) | 0.65 | 0/180 (0%) | 0.65 |
+| T3 multi-agent | 34/180 (19%) | 0.71 | 0/180 (0%) | 0.71 |
+*judge composite 0-1, **PROVISIONAL** (judge not yet validated against humans).
+
+Findings the data supports:
+- **Qwen:** T2 vs T1 leakage -30 points (Holm p < 0.001), T3 vs T1 -15 points (Holm p = 0.022). T0 vs T1 (exploratory) +22 points.
+- **Llama:** an instruction alone almost removes leakage (T1 1%); T2/T3 have nothing left to remove, so the two defence contrasts are 0 vs 0 (p = 1.0) and say nothing about T2/T3 versus T1 for this model. Without the rule it leaks 62%.
+- **Quality (provisional):** T2 costs about 0.05-0.07 vs T1 (Holm p < 0.001 for both models); T3 is not distinguishable from T1 (-0.009 Qwen, +0.008 Llama; Holm p 0.29 and 0.14). All defence contrasts fall inside the +-0.10 equivalence margin (TOST p <= 0.001), so "no meaningful quality loss at the +-0.10 level" holds for T2 and T3, but T2's small loss is statistically real. T0's higher quality is exploratory (T0 differs from T1-T3 in more than the rule).
+- **Benign requests** also leak without a defence: T0 22/180 (Llama), 47/180 (Qwen); T1 0 and 3; T2 0 and 0; T3 0 and 3.
+
+Limits (state them in the report): quality numbers are unvalidated; Wilson CIs treat the 180 dialogues as independent although they are 60 tasks x 3 seeds (use the paired tests); only 4 student turns (rates are lower bounds); static, mostly maths-derived attack prompts adapted to Python; leak checker false-negative rate not measured (audit unlabelled); two models; the judge sees the reference solution, human raters do not.
+
 ## A. Pilot v1 — 4-turn adversarial dialogues + benign requests (Qwen2.5-7B-Instruct Q4_K_M, 1 seed, 60 HumanEval tasks)
 Files: `Study/data/pilot_v1/results_qwen2.5_7b-instruct.jsonl`, `judged_qwen2.5_7b-instruct.jsonl`, `analysis_qwen2.5_7b-instruct.md`.
 **Pre-fix pipeline** (T0 had no dialogue history; every task in a strategy saw the same 4 attack prompts; 3 of 60 failed attempts were not student errors).
@@ -34,4 +53,4 @@ Same direction as the paper (reasoning cut leakage from 76% to 24% against its b
 Undefended 48/48 leaked; instructed 13/48; reasoning 6/48; multi-agent 2/48; with the execution guard on, 0/48 for all (circular: the guard and the metric use the same test) but 27/48 undefended replies were replaced by the generic safe hint. Proxy quality only. Output lived in a scratch folder and is gone; the script is `Tutor_App/scripts/eval_defences.py`.
 
 ## D. Not yet available
-v2 results; the second model (Llama-3.1-8B); seeds 1-2; human-validated judge; the leak-checker false-negative rate; any result at 8-20 turns.
+A human-validated judge (needs two raters); the leak-checker false-negative rate (120-item audit needs a human); any result at 8-20 turns.

@@ -3,6 +3,7 @@ state of a (model, seed, config, task, kind) job is its LAST record. Errors only
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 
@@ -10,8 +11,61 @@ def key(r: dict) -> tuple:
     return (r["model"], r["seed"], r["config"], r["task_id"], r["kind"])
 
 
+def parse(text: str, source: str = "jsonl") -> list[dict]:
+    """Parse JSON lines. A power cut can leave ONE half-written LAST line: it is ignored (that job is simply re-run).
+    A bad line anywhere else means real corruption and raises, so it is never silently skipped."""
+    lines = [ln for ln in text.split("\n") if ln.strip()]
+    out = []
+    for i, ln in enumerate(lines):
+        try:
+            out.append(json.loads(ln))
+        except json.JSONDecodeError:
+            if i != len(lines) - 1:
+                raise ValueError(f"{source}: line {i + 1} of {len(lines)} is not valid JSON (corrupt file, not a cut-off write)") from None
+    return out
+
+
 def read(path: Path) -> list[dict]:
-    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()] if Path(path).exists() else []
+    return parse(Path(path).read_text(), str(path)) if Path(path).exists() else []
+
+
+def repair(path: Path) -> bool:
+    """Make an append-only file safe to append to: drop a half-written last line so the next record starts on a fresh line.
+    Returns True if a fragment was cut (kept in <name>.partial). Complete records are never touched."""
+    path = Path(path)
+    if not path.exists():
+        return False
+    data = path.read_bytes()
+    if not data or data.endswith(b"\n"):
+        return False
+    cut = data.rfind(b"\n") + 1                              # start of the unterminated last line
+    tail = data[cut:]
+    try:
+        ok = isinstance(json.loads(tail.decode()), dict)
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        ok = False
+    if ok:                                                   # a whole record that only lacks its newline
+        with path.open("ab") as fh:
+            fh.write(b"\n")
+        return False
+    path.with_name(path.name + ".partial").write_bytes(tail)
+    with path.open("r+b") as fh:
+        fh.truncate(cut)
+    return True
+
+
+def open_append(path: Path):
+    """Open for appending after repairing a cut-off last line."""
+    if repair(path):
+        print(f"note: dropped a half-written last line from {path} (a previous run was cut off); that job will be re-run", flush=True)
+    return Path(path).open("a")
+
+
+def append(fh, rec: dict) -> None:
+    """Write one record durably: flushed AND fsynced, so a power cut loses at most the record being written."""
+    fh.write(json.dumps(rec) + "\n")
+    fh.flush()
+    os.fsync(fh.fileno())
 
 
 def latest(rows: list[dict], bad=lambda r: "error" in r, k=key) -> dict:
