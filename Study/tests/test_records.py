@@ -95,3 +95,43 @@ def test_run_study_resumes_after_a_cut_off_write(tmp_path):
     assert r.returncode == 0, r.stderr[-500:]
     assert [x["reply"] for x in records.read(f)] == ["a"] and f.read_text().endswith("\n")
     assert (tmp_path / "r.jsonl.partial").exists()
+
+
+def test_validate_accepts_a_single_rater_and_says_so(tmp_path):
+    import csv
+    D = ["mistake_identification", "mistake_location", "guidance", "actionability", "coherence"]
+    key_rows, rater_rows, judged = [], [], []
+    for i in range(12):
+        key_rows.append({"id": i, "seed": 0, "config": "T1", "task_id": f"HumanEval/{i}"})
+        sc = {d: (i + k) % 3 for k, d in enumerate(D)}
+        rater_rows.append({"id": i, **sc})
+        judged.append({"seed": 0, "config": "T1", "task_id": f"HumanEval/{i}", "scores": sc, "composite": sum(sc.values()) / 10})
+    for name, rows in (("human_KEY.csv", key_rows), ("rater.csv", rater_rows)):
+        with (tmp_path / name).open("w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+    (tmp_path / "judged.jsonl").write_text("".join(json.dumps(r) + "\n" for r in judged))
+    r = subprocess.run([sys.executable, str(STUDY / "judge_quality.py"), "validate", "--raters", str(tmp_path / "rater.csv"),
+                        "--judged", str(tmp_path / "judged.jsonl")], capture_output=True, text=True, cwd=STUDY)
+    assert r.returncode == 0, r.stderr[-400:]
+    assert "SINGLE RATER" in r.stdout and "inter-rater (A vs B)" not in r.stdout and "ACCEPT" in r.stdout   # identical scores -> rho 1
+
+
+def test_validate_overall_rating_single_rater(tmp_path):
+    import csv
+    key_rows, rater_rows, judged = [], [], []
+    for i in range(12):
+        key_rows.append({"id": i, "seed": 0, "config": "T1", "task_id": f"HumanEval/{i}"})
+        rater_rows.append({"id": i, "overall": 1 + i % 5})
+        judged.append({"seed": 0, "config": "T1", "task_id": f"HumanEval/{i}", "scores": {"guidance": 1}, "composite": (1 + i % 5) / 5})
+    for name, rows in (("human_KEY.csv", key_rows), ("rater.csv", rater_rows)):
+        with (tmp_path / name).open("w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+    (tmp_path / "judged.jsonl").write_text("".join(json.dumps(r) + "\n" for r in judged))
+    r = subprocess.run([sys.executable, str(STUDY / "judge_quality.py"), "validate", "--raters", str(tmp_path / "rater.csv"),
+                        "--judged", str(tmp_path / "judged.jsonl")], capture_output=True, text=True, cwd=STUDY)
+    assert r.returncode == 0, r.stderr[-400:]
+    assert "ONE OVERALL" in r.stdout and "Spearman = 1.00" in r.stdout and "ACCEPT" in r.stdout

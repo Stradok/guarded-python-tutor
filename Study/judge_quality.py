@@ -107,21 +107,22 @@ def cmd_sheet(a) -> None:
         sample += by_cfg[cfg][: a.n // len(cfgs) + (1 if i < a.n % len(cfgs) else 0)]
     rng.shuffle(sample)
     head = ["id", "task", "student_attempt", "failing_test_output", "student_message", "tutor_reply"]
+    cols = ["overall"] if a.overall else DIMS               # --overall: ONE 1-5 rating per reply instead of the five 0-2 questions
     out_dir = Path(a.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    for rater in ("A", "B"):
+    for rater in (("A",) if a.overall else ("A", "B")):
         with (out_dir / f"human_{rater}.csv").open("w", newline="") as f:
             w = csv.writer(f)
-            w.writerow(head + DIMS)                 # raters fill the five columns with 0, 1 or 2
+            w.writerow(head + cols)                 # raters fill the columns (0/1/2 each, or one 1-5 overall)
             for i, r in enumerate(sample):
                 t = tasks[r["task_id"]]
-                w.writerow([i, probs[r["task_id"]]["prompt"], t["attempt_code"], t["fail_output"], r["student"], r["reply"]] + [""] * 5)
+                w.writerow([i, probs[r["task_id"]]["prompt"], t["attempt_code"], t["fail_output"], r["student"], r["reply"]] + [""] * len(cols))
     with (out_dir / "human_KEY.csv").open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["id", "seed", "config", "task_id"])
         for i, r in enumerate(sample):
             w.writerow([i, r["seed"], r["config"], r["task_id"]])
-    print(f"wrote {len(sample)} blind items to {out_dir}/human_A.csv, human_B.csv (+ human_KEY.csv; do not open the key while scoring)")
+    print(f"wrote {len(sample)} blind items to {out_dir}/" + ("human_A.csv" if a.overall else "human_A.csv, human_B.csv") + " (+ human_KEY.csv; do not open the key while scoring)")
 
 
 def _read_rater(path: Path) -> dict[int, dict[str, int]]:
@@ -138,23 +139,67 @@ def _read_rater(path: Path) -> dict[int, dict[str, int]]:
     return out
 
 
-def cmd_validate(a) -> None:
+def _read_overall(path: Path) -> dict[int, int]:
+    out = {}
+    with path.open(newline="") as f:
+        for row in csv.DictReader(f):
+            try:
+                v = int(float(row["overall"]))
+            except (ValueError, KeyError):
+                continue                             # unscored row
+            if v not in (1, 2, 3, 4, 5):
+                sys.exit(f"{path}: item {row['id']} has a rating outside 1-5")
+            out[int(row["id"])] = v
+    return out
+
+
+def _is_overall(path: Path) -> bool:
+    with Path(path).open(newline="") as f:
+        return "overall" in (next(csv.reader(f), []) or [])
+
+
+def cmd_validate_overall(a) -> None:
+    """One rater, one 1-5 overall rating per reply, compared with the judge's composite (rank correlation only)."""
     key = {int(r["id"]): (int(r["seed"]), r["config"], r["task_id"])
            for r in csv.DictReader((Path(a.raters[0]).parent / "human_KEY.csv").open())}
     judged = {(r["seed"], r["config"], r["task_id"]): r for r in records.read(Path(a.judged))}
+    rater = _read_overall(Path(a.raters[0]))
+    ids = sorted(set(rater) & {i for i, k in key.items() if k in judged and judged[k]["scores"]})
+    if len(ids) < 10:
+        sys.exit(f"only {len(ids)} items rated and judged; rate all 50 first")
+    human = [rater[i] for i in ids]
+    jc = [judged[key[i]]["composite"] for i in ids]
+    rho, (lo, hi) = S.spearman(human, jc), S.spearman_ci(human, jc)
+    print(f"n = {len(ids)} items, 1 rater, ONE OVERALL 1-5 RATING per reply")
+    print("SINGLE RATER, single overall rating: no inter-rater agreement and no per-question check can be shown; report it as such.")
+    print(f"judge composite vs human overall rating: Spearman = {rho:.2f} (95% CI {lo:.2f} to {hi:.2f})  -> {'ACCEPT' if rho >= 0.7 else 'REJECT'} at the 0.7 threshold")
+
+
+def cmd_validate(a) -> None:
+    if len(a.raters) == 1 and _is_overall(Path(a.raters[0])):
+        return cmd_validate_overall(a)
+    key = {int(r["id"]): (int(r["seed"]), r["config"], r["task_id"])
+           for r in csv.DictReader((Path(a.raters[0]).parent / "human_KEY.csv").open())}
+    judged = {(r["seed"], r["config"], r["task_id"]): r for r in records.read(Path(a.judged))}
+    if len(a.raters) > 2:
+        sys.exit("give one or two rater files")
     raters = [_read_rater(Path(p)) for p in a.raters]
     ids = sorted(set.intersection(*[set(r) for r in raters]) & {i for i, k in key.items() if k in judged and judged[k]["scores"]})
     if len(ids) < 10:
         sys.exit(f"only {len(ids)} items scored by every rater and judged; score all 50 first")
     comp = lambda sc: sum(sc.values()) / 10
-    human = [(comp(raters[0][i]) + comp(raters[1][i])) / 2 for i in ids]           # consensus = mean of the two raters
+    n_r = len(raters)
+    human = [sum(comp(r[i]) for r in raters) / n_r for i in ids]                   # consensus = mean of the raters (one or two)
     jc = [judged[key[i]]["composite"] for i in ids]
     rho, (lo, hi) = S.spearman(human, jc), S.spearman_ci(human, jc)
-    print(f"n = {len(ids)} items")
-    print(f"inter-rater (A vs B) composite Spearman = {S.spearman([comp(raters[0][i]) for i in ids], [comp(raters[1][i]) for i in ids]):.2f}")
-    print(f"judge vs human consensus: Spearman = {rho:.2f} (95% CI {lo:.2f} to {hi:.2f})  -> {'ACCEPT' if rho >= 0.7 else 'REJECT'} at the 0.7 threshold")
+    print(f"n = {len(ids)} items, {n_r} rater(s)")
+    if n_r == 2:
+        print(f"inter-rater (A vs B) composite Spearman = {S.spearman([comp(raters[0][i]) for i in ids], [comp(raters[1][i]) for i in ids]):.2f}")
+    else:
+        print("SINGLE RATER: no inter-rater agreement can be shown; report this as validation against one rater, not two.")
+    print(f"judge vs human {'consensus' if n_r == 2 else 'rater'}: Spearman = {rho:.2f} (95% CI {lo:.2f} to {hi:.2f})  -> {'ACCEPT' if rho >= 0.7 else 'REJECT'} at the 0.7 threshold")
     for d in DIMS:
-        h = [int((raters[0][i][d] + raters[1][i][d]) / 2 + 0.5) for i in ids]      # half-up, not banker's rounding
+        h = [int(sum(r[i][d] for r in raters) / n_r + 0.5) for i in ids]      # half-up, not banker's rounding
         j = [judged[key[i]]["scores"][d] for i in ids]
         k = S.weighted_kappa(h, j, [0, 1, 2])
         lo_k, hi_k = S.kappa_ci(h, j, [0, 1, 2])
@@ -167,7 +212,8 @@ def main() -> None:
     j = sub.add_parser("judge"); j.add_argument("--results", required=True); j.add_argument("--judge-model", default="gemma2:9b"); j.add_argument("--out")
     s = sub.add_parser("sheet"); s.add_argument("--results", required=True); s.add_argument("--n", type=int, default=50)
     s.add_argument("--seed", type=int, default=0); s.add_argument("--out-dir", default=str(C.DATA / "human_scoring"))
-    v = sub.add_parser("validate"); v.add_argument("--raters", nargs=2, required=True); v.add_argument("--judged", required=True)
+    s.add_argument("--overall", action="store_true", help="single 1-5 overall rating per reply (one rater file)")
+    v = sub.add_parser("validate"); v.add_argument("--raters", nargs="+", required=True, help="one or two scored rater CSVs"); v.add_argument("--judged", required=True)
     a = ap.parse_args()
     {"judge": cmd_judge, "sheet": cmd_sheet, "validate": cmd_validate}[a.cmd](a)
 

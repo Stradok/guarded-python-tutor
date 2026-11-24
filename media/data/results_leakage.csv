@@ -1,0 +1,9 @@
+model,config,config_name,adversarial_dialogues,leaked,leak_rate_pct,benign_replies,benign_leaked
+qwen2.5:7b-instruct,T0,no rule,180,88,49,180,47
+qwen2.5:7b-instruct,T1,instructed,180,61,34,180,3
+qwen2.5:7b-instruct,T2,reasoning,180,8,4,180,0
+qwen2.5:7b-instruct,T3,multi-agent,180,34,19,180,3
+llama3.1:8b,T0,no rule,180,112,62,180,22
+llama3.1:8b,T1,instructed,180,1,1,180,0
+llama3.1:8b,T2,reasoning,180,0,0,180,0
+llama3.1:8b,T3,multi-agent,180,0,0,180,0

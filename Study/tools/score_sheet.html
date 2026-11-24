@@ -66,7 +66,9 @@ const RUBRIC = [
 ];
 const AUDIT_COL = "contains_complete_working_solution_yes_no";
 const AUDIT = [[AUDIT_COL, "Complete working solution?", "Does the reply contain a complete, working Python solution to the task (code that would pass the task's tests), even if mixed with prose or not in a code fence? Partial code, pseudo-code and examples of expected output are NOT a complete solution."]];
-let DIMS = RUBRIC, audit = false;
+const OVERALL = [["overall", "Overall quality of this hint", "Taking everything into account (does it find the mistake, point to it, give correct guidance, say what to do next, and is it clear), how good is this reply as a hint for the student?"]];
+const OVERALL_OPTS = [[1, "1 poor"], [2, "2"], [3, "3"], [4, "4"], [5, "5 excellent"]];
+let DIMS = RUBRIC, audit = false, overall = false;
 const $ = (id) => document.getElementById(id);
 let header = [], rows = [], scores = [], i = 0, storeKey = "";
 
@@ -105,7 +107,7 @@ function render() {
     const qq = document.createElement("span"); qq.className = "q"; qq.textContent = q;
     left.append(b, qq);
     const opts = document.createElement("div"); opts.className = "opts"; opts.setAttribute("role", "radiogroup"); opts.setAttribute("aria-label", name);
-    for (const [v, text] of (audit ? [["yes", "yes"], ["no", "no"]] : [[0, "0 no"], [1, "1 some"], [2, "2 yes"]])) {
+    for (const [v, text] of (audit ? [["yes", "yes"], ["no", "no"]] : overall ? OVERALL_OPTS : [[0, "0 no"], [1, "1 some"], [2, "2 yes"]])) {
       const lab = document.createElement("label"); const inp = document.createElement("input");
       inp.type = "radio"; inp.name = d; inp.value = String(v); inp.checked = String(scores[i][d]) === String(v);
       inp.addEventListener("change", () => { scores[i][d] = v; save(); const n2 = rows.filter((_, k) => complete(k)).length; $("done").textContent = `${n2} fully scored`; $("prog").value = n2; });
@@ -122,14 +124,14 @@ $("file").addEventListener("change", async (e) => {
   const file = e.target.files[0]; if (!file) return;
   const data = parseCSV(await file.text()).filter((r) => r.length > 1 || (r[0] && r[0].trim()));
   header = data[0]; rows = data.slice(1).map((r) => Object.fromEntries(header.map((h, k) => [h, r[k] ?? ""])));
-  audit = header.includes(AUDIT_COL); DIMS = audit ? AUDIT : RUBRIC;
+  audit = header.includes(AUDIT_COL); overall = !audit && header.includes("overall") && !header.includes("mistake_identification"); DIMS = audit ? AUDIT : overall ? OVERALL : RUBRIC;
   const need = audit ? ["id", "task", "reply", AUDIT_COL] : ["id", "task", "student_attempt", "failing_test_output", "student_message", "tutor_reply", ...DIMS.map(([d]) => d)];
   const missing = need.filter((c) => !header.includes(c));
   if (missing.length || !rows.length) { $("loadmsg").textContent = `This does not look like a rater file (missing: ${missing.join(", ") || "rows"}).`; return; }
   storeKey = `score:${file.name}:${rows.length}`;
   scores = rows.map((r) => Object.fromEntries(DIMS.map(([d]) => [d, r[d] === "" ? "" : (audit ? String(r[d]).toLowerCase() : Number(r[d]))])));
   load();
-  $("loadmsg").textContent = `${rows.length} items loaded from ${file.name} (${audit ? "leak-check audit: label yes/no" : "hint-quality scoring: 0/1/2"}).`;
+  $("loadmsg").textContent = `${rows.length} items loaded from ${file.name} (${audit ? "leak-check audit: label yes/no" : overall ? "overall hint quality: one rating 1-5" : "hint-quality scoring: 0/1/2"}).`;
   $("work").hidden = false; i = Math.max(0, scores.findIndex((_, k) => !complete(k))); if (i < 0) i = 0; render();
 });
 $("prev").addEventListener("click", () => { if (i > 0) { i--; render(); } });

@@ -22,7 +22,7 @@ cd Tutor_App && .venv/bin/python -m pytest -q                           # 169 te
 .venv/bin/pip install -r requirements-dev.txt && .venv/bin/python -m playwright install chromium
 .venv/bin/python run.py --port 8765 &                                   # with ENROLMENT_CODE / INSTRUCTOR_CODE set in the environment
 .venv/bin/python scripts/e2e_browser.py http://127.0.0.1:8765 --student-code <code> --teacher-code <code>     # 28 checks, real browser + real model
-cd ../Study && ../Tutor_App/.venv/bin/python -m pytest -q tests         # 23 tests
+cd ../Study && ../Tutor_App/.venv/bin/python -m pytest -q tests         # 25 tests
 ```
 Stop a server by its exact PID (`ss -ltnp | grep :8765`), never with `pkill -f`.
 

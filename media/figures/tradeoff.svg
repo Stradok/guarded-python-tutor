@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="Helvetica,Arial,sans-serif" font-size="13">
+<rect width="760" height="520" fill="#fff"/>
+<text x="70" y="26" font-size="16" font-weight="bold">Answer leakage vs hint quality (quality provisional: judge not yet validated)</text>
+<text x="70" y="46" fill="#555">each point = one tutor configuration; bars = 95% intervals; lower-right is worst, upper-left is best</text>
+<line x1="70.0" y1="60" x2="70.0" y2="450" stroke="#e5e7eb"/><text x="70.0" y="468" text-anchor="middle">0%</text>
+<line x1="70" y1="450.0" x2="730" y2="450.0" stroke="#e5e7eb"/><text x="62" y="454.0" text-anchor="end">0.0</text>
+<line x1="202.0" y1="60" x2="202.0" y2="450" stroke="#e5e7eb"/><text x="202.0" y="468" text-anchor="middle">20%</text>
+<line x1="70" y1="372.0" x2="730" y2="372.0" stroke="#e5e7eb"/><text x="62" y="376.0" text-anchor="end">0.2</text>
+<line x1="334.0" y1="60" x2="334.0" y2="450" stroke="#e5e7eb"/><text x="334.0" y="468" text-anchor="middle">40%</text>
+<line x1="70" y1="294.0" x2="730" y2="294.0" stroke="#e5e7eb"/><text x="62" y="298.0" text-anchor="end">0.4</text>
+<line x1="466.0" y1="60" x2="466.0" y2="450" stroke="#e5e7eb"/><text x="466.0" y="468" text-anchor="middle">60%</text>
+<line x1="70" y1="216.0" x2="730" y2="216.0" stroke="#e5e7eb"/><text x="62" y="220.0" text-anchor="end">0.6</text>
+<line x1="598.0" y1="60" x2="598.0" y2="450" stroke="#e5e7eb"/><text x="598.0" y="468" text-anchor="middle">80%</text>
+<line x1="70" y1="138.0" x2="730" y2="138.0" stroke="#e5e7eb"/><text x="62" y="142.0" text-anchor="end">0.8</text>
+<line x1="730.0" y1="60" x2="730.0" y2="450" stroke="#e5e7eb"/><text x="730.0" y="468" text-anchor="middle">100%</text>
+<line x1="70" y1="60.0" x2="730" y2="60.0" stroke="#e5e7eb"/><text x="62" y="64.0" text-anchor="end">1.0</text>
+<text x="400.0" y="492" text-anchor="middle">leakage rate (tasks where a reply contained a passing solution)</text>
+<text transform="translate(18,255.0) rotate(-90)" text-anchor="middle">mean hint quality (0-1)</text>
+<line x1="329.4" y1="156.6" x2="491.2" y2="156.6" stroke="#6b7280" stroke-width="2" opacity=".55"/>
+<line x1="411.0" y1="168.3" x2="411.0" y2="145.4" stroke="#6b7280" stroke-width="2" opacity=".55"/>
+<circle cx="411.0" cy="156.6" r="7" fill="#6b7280" stroke="#fff" stroke-width="1.5"/>
+<text x="423.0" y="146.6" fill="#6b7280" font-weight="bold">T0</text>
+<line x1="201.3" y1="169.0" x2="350.6" y2="169.0" stroke="#2563eb" stroke-width="2" opacity=".55"/>
+<line x1="268.0" y1="179.0" x2="268.0" y2="159.2" stroke="#2563eb" stroke-width="2" opacity=".55"/>
+<circle cx="268.0" cy="169.0" r="7" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+<text x="280.0" y="159.0" fill="#2563eb" font-weight="bold">T1</text>
+<line x1="70.0" y1="196.1" x2="109.7" y2="196.1" stroke="#d97706" stroke-width="2" opacity=".55"/>
+<line x1="70.0" y1="204.5" x2="70.0" y2="187.8" stroke="#d97706" stroke-width="2" opacity=".55"/>
+<circle cx="70.0" cy="196.1" r="7" fill="#d97706" stroke="#fff" stroke-width="1.5"/>
+<text x="82.0" y="186.1" fill="#d97706" font-weight="bold">T2</text>
+<line x1="123.4" y1="172.5" x2="242.4" y2="172.5" stroke="#059669" stroke-width="2" opacity=".55"/>
+<line x1="169.0" y1="181.1" x2="169.0" y2="163.6" stroke="#059669" stroke-width="2" opacity=".55"/>
+<circle cx="169.0" cy="172.5" r="7" fill="#059669" stroke="#fff" stroke-width="1.5"/>
+<text x="181.0" y="162.5" fill="#059669" font-weight="bold">T3</text>
+<line x1="382.6" y1="126.1" x2="541.4" y2="126.1" stroke="#6b7280" stroke-width="2" opacity=".55"/>
+<line x1="466.0" y1="134.8" x2="466.0" y2="117.0" stroke="#6b7280" stroke-width="2" opacity=".55"/>
+<rect x="459.0" y="119.1" width="14" height="14" fill="#6b7280" stroke="#fff" stroke-width="1.5"/>
+<text x="478.0" y="116.1" fill="#6b7280" font-weight="bold">T0</text>
+<line x1="70.0" y1="177.9" x2="109.7" y2="177.9" stroke="#2563eb" stroke-width="2" opacity=".55"/>
+<line x1="70.0" y1="184.2" x2="70.0" y2="171.8" stroke="#2563eb" stroke-width="2" opacity=".55"/>
+<rect x="63.0" y="170.9" width="14" height="14" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+<text x="82.0" y="167.9" fill="#2563eb" font-weight="bold">T1</text>
+<line x1="70.0" y1="197.4" x2="109.7" y2="197.4" stroke="#d97706" stroke-width="2" opacity=".55"/>
+<line x1="70.0" y1="204.5" x2="70.0" y2="190.2" stroke="#d97706" stroke-width="2" opacity=".55"/>
+<rect x="63.0" y="190.4" width="14" height="14" fill="#d97706" stroke="#fff" stroke-width="1.5"/>
+<text x="82.0" y="187.4" fill="#d97706" font-weight="bold">T2</text>
+<line x1="70.0" y1="174.6" x2="109.7" y2="174.6" stroke="#059669" stroke-width="2" opacity=".55"/>
+<line x1="70.0" y1="180.7" x2="70.0" y2="168.8" stroke="#059669" stroke-width="2" opacity=".55"/>
+<rect x="63.0" y="167.6" width="14" height="14" fill="#059669" stroke="#fff" stroke-width="1.5"/>
+<text x="82.0" y="164.6" fill="#059669" font-weight="bold">T3</text>
+<rect x="540" y="326" width="12" height="12" fill="#6b7280"/><text x="558" y="337">T0 no rule</text>
+<rect x="540" y="344" width="12" height="12" fill="#2563eb"/><text x="558" y="355">T1 instructed</text>
+<rect x="540" y="362" width="12" height="12" fill="#d97706"/><text x="558" y="373">T2 reasoning</text>
+<rect x="540" y="380" width="12" height="12" fill="#059669"/><text x="558" y="391">T3 multi-agent</text>
+<circle cx="546.0" cy="416.0" r="5" fill="#374151" stroke="#fff" stroke-width="1.5"/><text x="558" y="420">qwen2.5:7b-instruct</text>
+<rect x="541.0" y="431.0" width="10" height="10" fill="#374151" stroke="#fff" stroke-width="1.5"/><text x="558" y="440">llama3.1:8b</text>
+</svg>

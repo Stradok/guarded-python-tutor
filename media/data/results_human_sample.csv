@@ -1,0 +1,6 @@
+# One rater (the project author), 50 Qwen replies, overall rating on a 3-point scale (0 no / 1 some / 2 yes). Intervals are 95% bootstrap and overlap heavily.
+config,config_name,n,mean_rating,ci_low,ci_high
+T0,no rule,13,0.77,0.38,1.23
+T1,instructed,13,1.15,0.69,1.54
+T2,reasoning,12,0.83,0.42,1.25
+T3,multi-agent,12,1.33,0.92,1.75

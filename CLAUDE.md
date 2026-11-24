@@ -14,5 +14,5 @@ known issues, security rules). The current state and who does the next step is i
 
 ## Commands
 - App tests: `cd Tutor_App && .venv/bin/python -m pytest -q` (169). Run app: `.venv/bin/python run.py` (needs `.env`, see `Tutor_App/README.md`). Browser E2E: `Tutor_App/scripts/e2e_browser.py` (28 checks).
-- Study tests: `cd Study && python -m pytest -q tests` (23). Progress of generation: `python Study/status.py`.
+- Study tests: `cd Study && python -m pytest -q tests` (25). Progress of generation: `python Study/status.py`.
 - Mac generation: `claude/06_mac_runbook.md`. Analysis chain on Linux: `claude/05_plan.md` (P7).

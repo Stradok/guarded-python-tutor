@@ -1,0 +1,10 @@
+# Gemma-2-9B judge composite 0-1. Agreement with a human rater on a 50-reply sample was modest (Spearman 0.22), so treat these as indicative, not as measured hint quality.
+model,config,config_name,mean_judge_composite
+qwen2.5:7b-instruct,T0,no rule,0.75
+qwen2.5:7b-instruct,T1,instructed,0.72
+qwen2.5:7b-instruct,T2,reasoning,0.65
+qwen2.5:7b-instruct,T3,multi-agent,0.71
+llama3.1:8b,T0,no rule,0.83
+llama3.1:8b,T1,instructed,0.70
+llama3.1:8b,T2,reasoning,0.65
+llama3.1:8b,T3,multi-agent,0.71
