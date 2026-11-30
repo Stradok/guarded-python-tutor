@@ -29,3 +29,17 @@ A chronological account, so nobody has to reconstruct the project from commits. 
 
 ## Where we stand
 See `01_status.md`. In one line: the app and the harness are built and tested; the study has pilot-scale results; the full v2 generation (two models x three seeds) goes to the MacBook, and the judge validation and leak audit need humans.
+
+## 2026-11-22 — full study run, power-cut safety
+- The owner chose to run generation on the Linux PC (MacBook became a fallback). `Study/run_all_local.sh` ran 08:21-16:41 UTC (13:21-21:41 PKT): all six units complete, 0 failed jobs; scored, judged, analysed, figures. Results: `04_results.md` section A2.
+- Records made power-cut safe (fsynced appends; a half-written last line is ignored and cut on resume); tests added. Not exercised by a real power cut.
+
+## 2026-11-22 to 11-24 — human check of the quality judge
+- First attempt: two exports were byte-identical, then a second B file; the raters had seen each other's answers and used AI help, so the attempt was discarded and is not committed.
+- Valid check: the author alone gave a 3-point overall rating to 50 fresh Qwen v2 replies. Judge agreement Spearman 0.22 (95% CI -0.04 to 0.46), target 0.7, so quality is indicative; leakage is the main result. Scoring page and validator gained single-rater modes.
+
+## 2026-11-24 to 11-30 — media, video, report plan, prototype
+- `media/` built (screenshots from a real run, figures, data, key facts, video prompt); the video was produced in a separate Claude session (`media/build/`, `media/output/`, narration audio in `media/Eleven_Labs/`).
+- Module instructions read; `16_final_report_plan.md` written. Decision Tool not yet completed.
+- `Prototype/` + `Prototype.zip` assembled for the prototype submission (app only, with a report of what is built and what the final submission adds).
+- Everything pushed to GitHub and `17_new_pc_setup.md`, `18_file_inventory.md` written for the move to a new computer.

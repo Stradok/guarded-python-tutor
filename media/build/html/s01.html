@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: 'DM'; src: url('file:///usr/share/fonts/truetype/google-fonts/ofl/dmsans/DMSans[opsz,wght].ttf'); font-weight: 100 1000; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F4F6F5; }
+body { font-family: 'DM', sans-serif; color: #10201B; position: relative; }
+.abs { position: absolute; }
+.kicker { font-size: 26px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #0F6B5C; }
+h1 { font-size: 64px; font-weight: 750; line-height: 1.08; letter-spacing: -.01em; }
+h2 { font-size: 54px; font-weight: 750; letter-spacing: -.01em; }
+.sub { font-size: 30px; color: #56665F; line-height: 1.35; }
+.card { background: #FFFFFF; border: 2px solid #D6DEDA; border-radius: 22px; }
+.body { font-size: 30px; line-height: 1.38; }
+.small { font-size: 24px; color: #56665F; line-height: 1.35; }
+.pill { display: inline-block; padding: 10px 22px; border-radius: 999px; font-size: 26px; font-weight: 650; }
+.footer { position: absolute; left: 90px; right: 90px; bottom: 34px; display: flex; justify-content: space-between;
+          font-size: 21px; color: #8A9893; }
+.shot { position: absolute; border-radius: 16px; overflow: hidden; border: 2px solid #D6DEDA;
+        box-shadow: 0 18px 50px rgba(16,32,27,.12); background: white; }
+.shot img { display: block; width: 100%; height: 100%; }
+.hl { position: absolute; border: 5px solid #E8590C; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(16,32,27,.0); }
+.tag { position: absolute; background: #E8590C; color: white; font-size: 24px; font-weight: 700; padding: 8px 16px; border-radius: 10px; white-space: nowrap; }
+.mono { font-family: 'DejaVu Sans Mono', monospace; }
+</style></head>
+<body style="--p1:0">
+<div class="abs" style="left:150px;top:210px;width:1620px">
+  <div class="kicker">BSc Computing · Honours Project</div>
+  <h1 style="font-size:84px;margin-top:22px">Can an AI tutor refuse to give the answer<br>without becoming a worse tutor?</h1>
+  <div style="width:140px;height:8px;background:#0F6B5C;border-radius:4px;margin-top:40px"></div>
+</div>
+<div class="abs" style="left:150px;top:640px;display:flex;gap:30px;opacity:var(--p1);transform: translateY(calc((1 - var(--p1)) * 18px));">
+  <div class="card" style="padding:30px 36px;width:760px"><div class="kicker" style="font-size:22px">Deliverable 1</div>
+    <div class="body" style="margin-top:8px;font-weight:650">A guarded Python-tutor web app</div></div>
+  <div class="card" style="padding:30px 36px;width:820px"><div class="kicker" style="font-size:22px">Deliverable 2</div>
+    <div class="body" style="margin-top:8px;font-weight:650">An experiment: answer leakage vs hint quality on small local models</div></div>
+</div><div class="footer"><span>Guarded Python Tutor · BSc Computing Honours Project</span><span></span></div>
+<script>window.setP=(i,v)=>document.body.style.setProperty('--p'+i, v);</script></body></html>

@@ -8,7 +8,11 @@ This repository holds the guarded tutor web app and the experiment harness that 
 | `Tutor_App/` | The deliverable: a classroom web app where students solve Python exercises and ask an LLM tutor for hints. The tutor is wrapped in an anti-leak defence (instructed / reasoning / multi-agent + an execution guard). Local models via Ollama by default; OpenRouter optional. First-visit guided tour. |
 | `Study/` | The experiment harness: HumanEval tasks, four tutor configurations, execution-based leak scoring, a rubric judge, and the statistics from the project's analysis plan. `Study/mac/` has the scripts for running the model generation on a MacBook. |
 | `claude/` | The project knowledge base: overview, status, architecture, decisions, results, plan, runbooks, known issues, security rules, history. **Start at `claude/README.md`.** |
+| `media/` | Video material and the finished demo video (`media/output/project_demo.mp4`). |
+| `Prototype/`, `Prototype.zip` | App-only snapshot for the prototype submission, with `PROTOTYPE_REPORT.md`. |
 | `CLAUDE.md` | Rules and pointers for Claude Code sessions in this repo. |
+
+Moving to another computer: `claude/17_new_pc_setup.md`. What every file is: `claude/18_file_inventory.md`.
 
 ## Quick start (app, Linux)
 ```bash

@@ -28,7 +28,10 @@ Interm_Report/
 Interim_Report_B_extracted/
 Interim_Report_B_extracted.zip
 Final_Project_Submission/
+Finalreportinstructions/
 *.docx
 *.pdf
 # Hydra writes absolute local paths here
 Study/gsm8k_repro/outputs/**/.hydra/
+# discarded rater files (not independent, AI-assisted): kept locally and in the private transfer bundle only
+Study/data/pilot_v1/human_scoring/scored_*

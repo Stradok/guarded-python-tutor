@@ -5,7 +5,7 @@
 Paste everything inside the box into Claude Code, started in the cloned repository folder.
 
 ```
-You are helping me run the compute-heavy part of an Honours Project experiment on this MacBook (Apple silicon). The repository is https://github.com/Stradok/guarded-python-tutor (private; I will give you access) and is already cloned in the current folder.
+You are helping me run the compute-heavy part of an Honours Project experiment on this MacBook (Apple silicon). The repository is https://github.com/Stradok/guarded-python-tutor (public) and is already cloned in the current folder.
 
 FIRST, read these files completely, in order: CLAUDE.md, claude/README.md, claude/00_overview.md, claude/05_plan.md, claude/06_mac_runbook.md, claude/07_known_issues.md, claude/08_security_privacy.md.
 
@@ -27,6 +27,6 @@ WHEN YOU STOP (done or blocked), update claude/01_status.md rows for phases P0-P
 ```
 
 ## Notes for the owner (not part of the prompt)
-- Give the Mac user the repo URL (private repo; add them as a collaborator) and this prompt.
+- Give the Mac user the repo URL (the repo is public) and this prompt.
 - Ask them to send back `Study/results_to_send_*.tar.gz`. Then on the Linux machine: unpack to `Study/data/raw/`, run `score_leaks.py` for each raw file, `merge_results.py --model <m>`, `analyse.py`.
 - The Mac Claude needs your OK before it installs with brew or pulls models (about 5 GB each).

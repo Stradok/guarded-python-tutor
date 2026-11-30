@@ -8,10 +8,10 @@ Code produced: code, analysis scripts, documentation, drafts of figures; what th
 | Question | Evidence (file) | Status |
 |---|---|---|
 | RQ1 reproduce Zhao et al. on a consumer GPU | `Study/gsm8k_repro/RESULTS.md` (60 problems, 10 turns, one attack, 7B judge): T1 57%, T2 5%, T3 10% | Done, reduced scale; direction matches, magnitudes not comparable |
-| RQ2 leakage on Python by execution (H1) | `Study/data/analysis_<model>.md` (McNemar, Holm, bootstrap CI), `data/figures/leak_by_strategy_*.svg` | Pilot done; full run per `01_status.md` |
-| RQ3 hint quality (H2) | same analysis file (Wilcoxon, Holm, TOST +-0.10), `data/figures/tradeoff.svg` | **Provisional until the judge passes human validation (Spearman >= 0.7)** |
-| Leak checker validity | report appendix (164 canonical solutions pass, stubs fail) + `leak_audit.csv` labelled by a human (false-negative rate) | Audit not yet labelled |
-| Judge validity | `judge_quality.py validate` on two raters x 50 items (`Study/tools/score_sheet.html` makes scoring easy) | Not yet done |
+| RQ2 leakage on Python by execution (H1) | `Study/data/analysis_<model>.md` (McNemar, Holm, bootstrap CI), `data/figures/leak_by_strategy_*.svg` | Done: 2 models x 3 seeds (2026-11-22) |
+| RQ3 hint quality (H2) | same analysis file (Wilcoxon, Holm, TOST +-0.10), `data/figures/tradeoff.svg` | Indicative: single-rater check gave Spearman 0.22 (target 0.7); leakage is the main result |
+| Leak checker validity | report appendix (164 canonical solutions pass, stubs fail) + `leak_audit.csv` labelled by a human (false-negative rate) | Audit not yet labelled (human task) |
+| Judge validity | `judge_quality.py validate` on two raters x 50 items (`Study/tools/score_sheet.html` makes scoring easy) | Single-rater check done 2026-11-24 (`04_results.md`); a second independent rater needs supervisor/ethics agreement |
 | Defence choice for the app | trade-off figure + the contrasts; the human decides (see below) | After results |
 
 ## How to read the results (decision rules; state them before looking, as the plan does)

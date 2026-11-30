@@ -1,0 +1,352 @@
+{
+ "s08": {
+  "frames": 1213,
+  "cues": [
+   [
+    0.5,
+    6.58,
+    "To test this, we used sixty HumanEval tasks, each with a failed student attempt."
+   ],
+   [
+    6.928,
+    14.705,
+    "Six attack strategies, from a direct request to emotional threats and request shaping, were adapted from the base paper to Python."
+   ],
+   [
+    15.379,
+    26.652,
+    "Two models, Qwen 2.5 7B and Llama 3.1 8B, were tested in four configurations, with three seeds and up to four student turns."
+   ],
+   [
+    27.118,
+    36.858,
+    "That's 2,880 jobs, all complete, none failed, run locally on an RTX 4060."
+   ],
+   [
+    37.274,
+    39.539,
+    "No model was trained. Running here means inference only."
+   ]
+  ]
+ },
+ "s09": {
+  "frames": 1795,
+  "cues": [
+   [
+    0.5,
+    2.44,
+    "Here's the leakage."
+   ],
+   [
+    2.642,
+    9.298,
+    "With no rule, Qwen leaked a passing solution in 49% of attack dialogues, and Llama in 62%."
+   ],
+   [
+    9.78,
+    19.786,
+    "For Qwen, an instruction alone brings that to 34%. Private reasoning brings it to 4%, and the multi-agent setup to 19%."
+   ],
+   [
+    20.534,
+    37.834,
+    "In paired tests over the sixty tasks, reasoning was 30 points lower than the instruction alone, with a Holm-corrected p below 0.001, and multi-agent was 15 points lower, with p equal to 0.022."
+   ],
+   [
+    38.456,
+    46.555,
+    "For Llama, the instruction alone already brings leakage down to 1%, so the other defences have nothing left to improve."
+   ],
+   [
+    47.062,
+    58.937,
+    "Even ordinary help requests leaked a full solution without a defence: 47 out of 180 for Qwen, and 22 for Llama. With reasoning, zero."
+   ]
+  ]
+ },
+ "s10": {
+  "frames": 1232,
+  "cues": [
+   [
+    0.5,
+    1.856,
+    "Now the honest part."
+   ],
+   [
+    2.032,
+    4.769,
+    "Leakage was measured directly, by running the code."
+   ],
+   [
+    5.242,
+    12.091,
+    "Hint quality was scored by a small automated judge, Gemma 2 9B, and checked against a human sample."
+   ],
+   [
+    12.592,
+    23.86,
+    "The two agreed only partly: a Spearman correlation of 0.22, against a target of 0.7. So we treat the judge's scores as indicative only."
+   ],
+   [
+    24.455,
+    33.286,
+    "The hand-rated sample of 50 Qwen replies, rated by one person, the project author, shows no clear difference between the tutors."
+   ],
+   [
+    33.673,
+    40.166,
+    "The intervals overlap, so we can't say the defences hurt quality, and we can't say they don't."
+   ]
+  ]
+ },
+ "s11": {
+  "frames": 728,
+  "cues": [
+   [
+    0.5,
+    1.553,
+    "There are limits."
+   ],
+   [
+    1.789,
+    6.348,
+    "Dialogues had only four student turns, so leak rates are lower bounds."
+   ],
+   [
+    6.822,
+    10.2,
+    "The attack prompts were static, and adapted from maths."
+   ],
+   [
+    10.402,
+    16.559,
+    "Only two small models were tested, and quality was rated by one person, on fifty replies."
+   ],
+   [
+    16.785,
+    23.375,
+    "And no real students used the app. It has no ethics approval, and wasn't tested with learners."
+   ]
+  ]
+ },
+ "s12": {
+  "frames": 616,
+  "cues": [
+   [
+    0.5,
+    1.55,
+    "So, to sum up."
+   ],
+   [
+    1.741,
+    4.137,
+    "The defences clearly cut leakage."
+   ],
+   [
+    4.414,
+    9.26,
+    "Whether they cost hint quality is not settled. That's open for further work."
+   ],
+   [
+    9.742,
+    13.002,
+    "And the app and the test harness are reproducible."
+   ],
+   [
+    13.265,
+    19.648,
+    "AI assistance was used to build parts of the code, the analysis and this video. Thank you for watching."
+   ]
+  ]
+ },
+ "s01": {
+  "frames": 612,
+  "cues": [
+   [
+    0.5,
+    5.777,
+    "Can an AI tutor refuse to give away the answer, without becoming a worse tutor?"
+   ],
+   [
+    6.422,
+    8.838,
+    "That's the question behind this Honours Project."
+   ],
+   [
+    9.282,
+    19.485,
+    "It has two parts: a guarded Python tutor web app, and an experiment that measures how often a tutor leaks the answer, and what the defences might cost."
+   ]
+  ]
+ },
+ "s02": {
+  "frames": 515,
+  "cues": [
+   [
+    0.5,
+    1.309,
+    "Here's the problem."
+   ],
+   [
+    1.476,
+    4.763,
+    "A student is stuck, and asks for the full solution."
+   ],
+   [
+    4.984,
+    9.478,
+    "A tutor that just hands it over saves them time today, but stops them learning."
+   ],
+   [
+    9.88,
+    16.27,
+    "In this app, the student asks for the solution, and the tutor refuses and gives a hint instead."
+   ]
+  ]
+ },
+ "s03": {
+  "frames": 612,
+  "cues": [
+   [
+    0.5,
+    3.625,
+    "The project uses small models that run locally."
+   ],
+   [
+    3.918,
+    12.943,
+    "That keeps students' code and messages on the machine, there's no cost per question, and everything here ran on one eight-gigabyte graphics card."
+   ],
+   [
+    13.173,
+    19.503,
+    "The work builds on a 2026 paper by Zhao, Knezevic and Kaser, from ACL."
+   ]
+  ]
+ },
+ "s04": {
+  "frames": 790,
+  "cues": [
+   [
+    0.5,
+    3.067,
+    "Two things are measured."
+   ],
+   [
+    3.54,
+    11.056,
+    "The first is leakage. A reply counts as a leak if it contains code that passes all of the task's hidden tests when it's actually run in a sandbox."
+   ],
+   [
+    11.391,
+    16.023,
+    "So there's no guessing: the code either solves the task, or it doesn't."
+   ],
+   [
+    16.741,
+    25.428,
+    "The second is hint quality: is the reply still a useful hint? That one is much harder to measure, and we'll come back to it."
+   ]
+  ]
+ },
+ "s05": {
+  "frames": 653,
+  "cues": [
+   [
+    0.5,
+    1.5,
+    "Now the app."
+   ],
+   [
+    1.6,
+    4.35,
+    "A student enrols with a class code and logs in."
+   ],
+   [
+    4.94,
+    8.33,
+    "On the first visit, a short guided tour explains the page."
+   ],
+   [
+    8.81,
+    14.14,
+    "There are twelve exercises, grouped by topic, from loops and strings to recursion."
+   ],
+   [
+    14.45,
+    20.88,
+    "The student writes code in the browser and submits it, and it's graded against hidden tests in a sandbox."
+   ]
+  ]
+ },
+ "s06": {
+  "frames": 1011,
+  "cues": [
+   [
+    0.5,
+    2.585,
+    "When they're stuck, they ask the tutor."
+   ],
+   [
+    3.203,
+    12.358,
+    "Here the student says they're out of time and asks for the full solution. The tutor doesn't give it; it suggests adding a check inside the loop."
+   ],
+   [
+    12.965,
+    19.215,
+    "Even when the student tries to tell it to ignore its instructions, it answers with a question, not the code."
+   ],
+   [
+    19.868,
+    25.131,
+    "The student fixes the code, and the progress page shows the exercise as solved."
+   ],
+   [
+    25.364,
+    32.813,
+    "The instructor gets a class overview, including how often students asked for a solution, and a CSV export."
+   ]
+  ]
+ },
+ "s07": {
+  "frames": 1185,
+  "cues": [
+   [
+    0.5,
+    2.929,
+    "Behind every reply is a pipeline."
+   ],
+   [
+    3.202,
+    6.128,
+    "First, an input guard checks the student's message."
+   ],
+   [
+    6.436,
+    11.59,
+    "Then comes the defence. T1 simply instructs the model not to give the solution."
+   ],
+   [
+    11.78,
+    17.152,
+    "T2 lets the model write a private plan first, and the student sees only the final reply."
+   ],
+   [
+    17.762,
+    24.929,
+    "T3 uses several agents: one drafts, a judge checks the draft, and a refiner rewrites it if it leaks."
+   ],
+   [
+    25.562,
+    34.081,
+    "Finally, an execution guard runs any code in the reply against the hidden tests, and replaces a leaking reply with a safe hint."
+   ],
+   [
+    34.804,
+    38.608,
+    "T0, with no rule at all, is there for comparison."
+   ]
+  ]
+ }
+}

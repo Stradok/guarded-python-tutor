@@ -1,7 +1,7 @@
 # 15 — Cleaning the PC after handover (checklist; nothing here has been run)
 
 Do this **only after** (1) the final results are committed and pushed (`git status` clean, `git log origin/main` contains them), (2) `Study/data/raw/` is copied somewhere safe (it is
-git-ignored; the merged `Study/data/results_*.scored.jsonl`, judged files, analysis and figures are committed), and (3) the owner approves each deletion. Sizes measured 2026-11-22.
+git-ignored; it is inside `Hons_Proj_private_transfer.zip`, see `17_new_pc_setup.md`; the merged `Study/data/results_*.scored.jsonl`, judged files, analysis and figures are committed), and (3) the owner approves each deletion. Sizes measured 2026-11-22.
 
 ## A. Installed or created for this project
 | Item | Size | Remove with | Notes |

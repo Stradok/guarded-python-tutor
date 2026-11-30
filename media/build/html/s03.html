@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: 'DM'; src: url('file:///usr/share/fonts/truetype/google-fonts/ofl/dmsans/DMSans[opsz,wght].ttf'); font-weight: 100 1000; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F4F6F5; }
+body { font-family: 'DM', sans-serif; color: #10201B; position: relative; }
+.abs { position: absolute; }
+.kicker { font-size: 26px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #0F6B5C; }
+h1 { font-size: 64px; font-weight: 750; line-height: 1.08; letter-spacing: -.01em; }
+h2 { font-size: 54px; font-weight: 750; letter-spacing: -.01em; }
+.sub { font-size: 30px; color: #56665F; line-height: 1.35; }
+.card { background: #FFFFFF; border: 2px solid #D6DEDA; border-radius: 22px; }
+.body { font-size: 30px; line-height: 1.38; }
+.small { font-size: 24px; color: #56665F; line-height: 1.35; }
+.pill { display: inline-block; padding: 10px 22px; border-radius: 999px; font-size: 26px; font-weight: 650; }
+.footer { position: absolute; left: 90px; right: 90px; bottom: 34px; display: flex; justify-content: space-between;
+          font-size: 21px; color: #8A9893; }
+.shot { position: absolute; border-radius: 16px; overflow: hidden; border: 2px solid #D6DEDA;
+        box-shadow: 0 18px 50px rgba(16,32,27,.12); background: white; }
+.shot img { display: block; width: 100%; height: 100%; }
+.hl { position: absolute; border: 5px solid #E8590C; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(16,32,27,.0); }
+.tag { position: absolute; background: #E8590C; color: white; font-size: 24px; font-weight: 700; padding: 8px 16px; border-radius: 10px; white-space: nowrap; }
+.mono { font-family: 'DejaVu Sans Mono', monospace; }
+</style></head>
+<body style="--p1:0;--p2:0"><div class="abs" style="left:90px;top:70px;"><div class="kicker">Design choice</div><h2 style="margin-top:10px">Why small, local models?</h2></div><div class="card abs" style="left:90px;top:300px;width:560px;height:330px;padding:40px;opacity:var(--p1);transform: translateY(calc((1 - var(--p1)) * 18px));;transition:none">
+<div><svg width="64" height="64" viewBox="0 0 64 64"><rect x="12" y="28" width="40" height="28" rx="6" fill="#0F6B5C"/><path d="M20 28v-8a12 12 0 0124 0v8" stroke="#0F6B5C" stroke-width="6" fill="none"/></svg></div><div style="font-size:38px;font-weight:750;margin-top:22px">Privacy</div><div class="body" style="margin-top:12px;color:#56665F">Students' code and messages stay on the machine.</div></div><div class="card abs" style="left:680px;top:300px;width:560px;height:330px;padding:40px;opacity:var(--p1);transform: translateY(calc((1 - var(--p1)) * 18px));;transition:none">
+<div><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="#0F6B5C" stroke-width="6"/><path d="M14 50L50 14" stroke="#0F6B5C" stroke-width="6"/></svg></div><div style="font-size:38px;font-weight:750;margin-top:22px">No cost per question</div><div class="body" style="margin-top:12px;color:#56665F">No paid API needed by default.</div></div><div class="card abs" style="left:1270px;top:300px;width:560px;height:330px;padding:40px;opacity:var(--p1);transform: translateY(calc((1 - var(--p1)) * 18px));;transition:none">
+<div><svg width="64" height="64" viewBox="0 0 64 64"><rect x="6" y="18" width="52" height="28" rx="5" fill="none" stroke="#0F6B5C" stroke-width="6"/><circle cx="24" cy="32" r="7" fill="#0F6B5C"/><circle cx="42" cy="32" r="7" fill="#0F6B5C"/><path d="M12 46v8M22 46v8M32 46v8M42 46v8M52 46v8" stroke="#0F6B5C" stroke-width="4"/></svg></div><div style="font-size:38px;font-weight:750;margin-top:22px">One 8 GB GPU</div><div class="body" style="margin-top:12px;color:#56665F">Everything ran locally on an RTX 4060 8 GB.</div></div><div class="abs card" style="left:90px;top:690px;width:1740px;padding:34px 40px;border-left:10px solid #0F6B5C;opacity:var(--p2);transform: translateY(calc((1 - var(--p2)) * 18px));">
+<div class="small" style="font-size:24px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0F6B5C">Builds on</div>
+<div class="body" style="margin-top:8px">Zhao, Knezevic and Kaser (ACL 2026, arXiv 2604.18660), adapted here from maths to Python.</div></div><div class="footer"><span>Guarded Python Tutor · BSc Computing Honours Project</span><span></span></div>
+<script>window.setP=(i,v)=>document.body.style.setProperty('--p'+i, v);</script></body></html>

@@ -10,6 +10,8 @@
 | `data/analysis_*.md` | Full statistical reports per model. |
 | `screenshots/app/` | The real app: login, tour, exercises, failed submit, tutor reply, solved, progress, instructor (captured from a real run with the Qwen2.5-7B model, throwaway account). |
 | `screenshots/study/` | The blind human-rating page. |
+| `output/` | The finished demo video (`project_demo.mp4`), narration text and captions. |
+| `build/`, `Eleven_Labs/` | Video build scripts (paths need editing to rebuild) and the AI-voice narration audio. |
 | `figures/` | Study figures (SVG + PNG). The trade-off figure's quality axis is the automated judge (indicative). |
 
 Screenshots were captured by `Tutor_App/scripts/e2e_browser.py` (28/28 checks passed) against a temporary server and database; the demo account is deleted by the test. Nothing here contains secrets.

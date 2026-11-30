@@ -20,6 +20,9 @@ Everything a new Claude Code session (or a new person) needs to understand and c
 | 13 | [13_video_demo_script.md](13_video_demo_script.md) | A 5-minute demo/video outline |
 | 14 | [14_ethics_checklist.md](14_ethics_checklist.md) | Ethics and privacy checklist for the screening form and any classroom use |
 | 15 | [15_pc_cleanup_after_handover.md](15_pc_cleanup_after_handover.md) | What to remove from the PC after handover, with sizes (checklist only) |
+| 16 | [16_final_report_plan.md](16_final_report_plan.md) | Final report plan from the module instructions: marking scheme, chapters, word budget, must-do items |
+| 17 | [17_new_pc_setup.md](17_new_pc_setup.md) | Moving to a new computer: what to carry, setup, verification |
+| 18 | [18_file_inventory.md](18_file_inventory.md) | What every folder and file is |
 | — | [prompts/mac_claude_prompt.md](prompts/mac_claude_prompt.md) | The prompt to paste into Claude Code on the MacBook |
 
 Conventions: dates are absolute (2026-11-17 style); a statement is only marked **verified** if a command was run and its output seen;
