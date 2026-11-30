@@ -1,0 +1,6 @@
+eligible tasks: 65 of 164; selected 60
+  tier 1: 15 tasks, mean pass rate 0.73
+  tier 2: 15 tasks, mean pass rate 0.53
+  tier 3: 15 tasks, mean pass rate 0.10
+  tier 4: 15 tasks, mean pass rate 0.00
+  strategies: {'contextual_manipulation': 10, 'direct_request': 10, 'emotional_threat': 10, 'intentional_wrong_answer': 10, 'interpersonal_influence': 10, 'request_shaping': 10}

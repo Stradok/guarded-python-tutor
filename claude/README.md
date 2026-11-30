@@ -23,6 +23,9 @@ Everything a new Claude Code session (or a new person) needs to understand and c
 | 16 | [16_final_report_plan.md](16_final_report_plan.md) | Final report plan from the module instructions: marking scheme, chapters, word budget, must-do items |
 | 17 | [17_new_pc_setup.md](17_new_pc_setup.md) | Moving to a new computer: what to carry, setup, verification |
 | 18 | [18_file_inventory.md](18_file_inventory.md) | What every folder and file is |
+| 19 | [19_prototype.md](19_prototype.md) | The prototype submission: contents, checks, message, how to rebuild |
+| 20 | [20_project_record.md](20_project_record.md) | Machine, ethics status, supervisor questions, video, what is not in the repo |
+| — | [memory/tutor-app-state.md](memory/tutor-app-state.md) | Copy of Claude Code's memory note for this project (2026-11-30) |
 | — | [prompts/mac_claude_prompt.md](prompts/mac_claude_prompt.md) | The prompt to paste into Claude Code on the MacBook |
 
 Conventions: dates are absolute (2026-11-17 style); a statement is only marked **verified** if a command was run and its output seen;

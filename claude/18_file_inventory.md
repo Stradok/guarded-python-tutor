@@ -3,6 +3,7 @@
 ## Top level
 | Path | What |
 |---|---|
+| `PROJECT_BRIEF.md` | The whole project in one file, to give to any AI assistant or reader |
 | `README.md`, `CLAUDE.md` | Project introduction; rules and commands for Claude Code sessions |
 | `.gitignore` | Keeps secrets, databases, environments, raw runs, logs and private coursework out of git |
 | `Tutor_App/` | The web app (the artefact) |
@@ -45,7 +46,9 @@
 | `data/pilot_v1/` | Pilot (pre-fix pipeline; not comparable), blank leak-audit sheet, first rating sheets |
 | `data/human_scoring_v2_overall/` | The valid single-rater check: sheet, key, `Scored_Human_A.csv` |
 | `data/human_scoring_v2/` | Blank five-question sheets for the same 50 replies (optional second check) |
-| `data/raw/`, `logs/` | Not in git (private bundle) |
+| `data/raw/` | Raw per-unit results (generated, leak-scored, judged) |
+| `run_logs/` | Copies of the run logs with local paths and names replaced (`logs/` itself is not in git) |
+| `data/discarded_ratings/` | The discarded two-rater attempt: not evidence |
 
 ## media/
 | Path | What |
@@ -58,4 +61,4 @@
 | `PROMPT_for_claude_code_video.md`, `README.md` | Video prompt and notes |
 
 ## claude/
-00 overview · 01 status · 02 architecture · 03 decisions · 04 results · 05 plan · 06 Mac runbook · 07 known issues · 08 security/privacy · 09 glossary/references · 10 history · 11 how to run · 12 report support · 13 video script · 14 ethics checklist · 15 PC cleanup · 16 final report plan · 17 new-PC setup · 18 this file · `prompts/` Mac prompt.
+00 overview · 01 status · 02 architecture · 03 decisions · 04 results · 05 plan · 06 Mac runbook · 07 known issues · 08 security/privacy · 09 glossary/references · 10 history · 11 how to run · 12 report support · 13 video script · 14 ethics checklist · 15 PC cleanup · 16 final report plan · 17 new-PC setup · 18 this file · 19 prototype · 20 project record · `memory/` Claude memory note · `prompts/` Mac prompt.

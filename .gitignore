@@ -16,8 +16,6 @@
 *.log
 eval_results/
 # run artefacts
-Study/data/raw/*
-!Study/data/raw/.gitkeep
 Study/results_to_send_*.tar.gz
 Study/logs/*
 !Study/logs/.gitkeep
@@ -38,3 +36,5 @@ Study/data/pilot_v1/human_scoring/scored_*
 # video rebuild working files
 media/build/work/
 media/build/.venv/
+# cleaned log copies kept for the record
+!Study/run_logs/**

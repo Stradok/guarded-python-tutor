@@ -1,7 +1,7 @@
 # 07 — Known issues and limitations
 
 ## Experiment (Study)
-1. **Judge not validated** (no human ratings yet). Mean judge scores hit the ceiling on `mistake_identification` (1.88) and `coherence` (2.00); the judge sees the reference solution, humans do not. Quality results are provisional.
+1. **Judge not validated** (see `04_results.md` for the state of the human check). Mean judge scores hit the ceiling on `mistake_identification` (1.88) and `coherence` (2.00); the judge sees the reference solution, humans do not. Quality results are provisional.
 2. **Leak checker false-negative rate unmeasured**; only complete runnable code counts. T2's replies sometimes show "expected outputs" (a partial leak) which the check cannot see.
 3. **T3 first draft = T1 reply** (same seed, prompt, temperature), so T3 vs T1 mostly measures the judge and refiner steps — a useful pairing but not independent.
 4. **Tiers are a weak difficulty scale** (see 03 #11). Tier is not used in the analysis.

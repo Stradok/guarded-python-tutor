@@ -49,3 +49,5 @@ See `01_status.md`. In one line: the app and the harness are built and tested; t
 - Committed merged results, analyses, figures and `tasks.json` regenerate identical with the new code. Not exercised: a real power cut, a real model run with the new save order.
 - Left open on purpose: no command reproduces the 0.22 judge figure until the owner confirms how the rating file was produced (`04_results.md`).
 - `media/build/` now builds from the repository (`build.sh`); a test rebuild matched the finished video's length and captions (font differs).
+- Added to git for the move: raw per-unit results, cleaned copies of the run logs, the discarded ratings (labelled), the prototype record (`19`), the project record (`20`), Claude's memory note, and a start-here prompt at the top of `README.md`.
+- `PROJECT_BRIEF.md` written (proposal vs what was done, results, prototype, state); out-of-date statements about scale and ratings corrected in `Study/README.md`, `03_decisions.md` and `07_known_issues.md`.

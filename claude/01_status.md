@@ -1,6 +1,6 @@
 # 01 — Status board
 
-Last updated: 2026-11-30 (PKT). **Update this file whenever a row changes** (date + who). Moving to another computer: read `17_new_pc_setup.md` first.
+Last updated: 2026-11-30 (PKT), after adding raw results, logs and the prototype record. **Update this file whenever a row changes** (date + who). Moving to another computer: read `17_new_pc_setup.md` first.
 
 ## Deliverable status
 | Item | State | Evidence |
@@ -11,7 +11,7 @@ Last updated: 2026-11-30 (PKT). **Update this file whenever a row changes** (dat
 | Full study: Qwen2.5-7B + Llama-3.1-8B x seeds 0-2 | **Done 2026-11-22** (6 units complete, 0 failed jobs, scored, judged, analysed, figures) | `Study/data/RESULTS_SUMMARY.md`, `04_results.md` |
 | RQ1 GSM8K reproduction (reduced scale) | Done | `Study/gsm8k_repro/RESULTS.md` |
 | Quality judge check against a human | **Needs confirmation (2026-11-30):** the rating file holds values the page could not record (`04_results.md`). As recorded on 2026-11-24: **one rater** (project author), 50 v2 replies, 3-point overall rating, Spearman 0.22 (plan target 0.7), so judge-based quality is **indicative**. An earlier two-rater attempt was discarded (not independent, AI-assisted); its files are not in git. A second rater needs supervisor/ethics agreement first | `Study/data/human_scoring_v2_overall/`, `04_results.md` |
-| Prototype submission folder | Built 2026-11-25: app + report, 169 tests passed on the copy | `Prototype/`, `Prototype.zip`, `Prototype/PROTOTYPE_REPORT.md` |
+| Prototype submission folder | Built 2026-11-25: app + report, 169 tests passed on the copy | `19_prototype.md`, `Prototype/`, `Prototype.zip` |
 | Demo video | Built: 6 min 5 s, 1920x1080, AI voice (ElevenLabs), captions. Check the module's video rules before submitting | `media/output/project_demo.mp4`, `media/output/narration.md` |
 | Final report plan | Written from the module instructions | `16_final_report_plan.md` |
 | Leak-checker false-negative audit (30 per configuration) | **Not done** (human task, 120 items) | `Study/data/pilot_v1/leak_audit.csv` |
@@ -28,4 +28,4 @@ Last updated: 2026-11-30 (PKT). **Update this file whenever a row changes** (dat
 5. Write the report, starting with the Execution chapter.
 
 ## Repository
-`https://github.com/Stradok/guarded-python-tutor` (**public**). Private coursework material, raw run files, logs and secrets are not in git (see `17_new_pc_setup.md`).
+`https://github.com/Stradok/guarded-python-tutor` (**public**). Raw results and cleaned log copies are in git. Private coursework material and secrets are not (see `20_project_record.md`).

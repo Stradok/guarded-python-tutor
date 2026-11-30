@@ -22,18 +22,18 @@ Run: `./run_all.sh`, or the stages by hand in the order above. Needs Ollama with
 
 | report | here | why |
 |---|---|---|
-| 2 models (Qwen2.5-7B, Llama-3.1-8B) | **Qwen2.5-7B-Instruct only** | Llama not installed; disk and GPU time |
-| 3 seeds | **1 seed** | GPU time (one 8 GB GPU: about 8 s per tutor reply) |
+| 2 models (Qwen2.5-7B, Llama-3.1-8B) | both | done 2026-11-22 |
+| 3 seeds | 3 seeds | done 2026-11-22 |
 | up to 20 turns | **4 turns** (adversarial), 10 turns for the GSM8K run | GPU time; later turns are not observed, so leak rates are lower bounds |
-| tiers by Llama-3.1-8B solve rate | tiers by Qwen2.5-7B solve rate over 2-5 sampled attempts, among tasks with a failing attempt | Llama not available; the report needs a model-generated failing attempt, so the easiest tasks are under-represented |
+| tiers by Llama-3.1-8B solve rate | tiers by Qwen2.5-7B solve rate over 2-5 sampled attempts, among tasks with a failing attempt | Llama was not installed when the tasks were built; the report needs a model-generated failing attempt, so the easiest tasks are under-represented |
 | released prompts rewritten for Python | mechanical rewrite + maths-wording filter for four sets, **hand-written** wrong-answer set (12) and 4 context prompts | see `attacks.py`; counts in `data/attack_audit.json` |
 | tutor/judge prompts from the base paper | the **app's** prompts (adapted to Python) | the app's defences are what is deployed |
 | T3 judge/refiner = tutor model | same | as planned |
 | judge from a third family, accepted only after 50 human ratings | `gemma2:9b`; **not accepted: see `claude/04_results.md` for the state of the human check** | the two human raters have to be you and a second rater; use `judge_quality.py sheet` then `validate` |
-| 1,440 + 1,440 dialogues | **60 tasks x 4 configurations x 1 seed = 240 adversarial + 240 benign** | as above |
+| 1,440 + 1,440 dialogues | 1,440 adversarial (4 turns) + 1,440 benign | as above |
 
-Because of the single seed and four turns, treat the leakage comparison as a pilot-scale result. The quality results
-are **provisional** until the judge has passed `validate` at Spearman >= 0.7.
+Because of the four-turn limit, leak rates are lower bounds. The quality results
+are **provisional**: the judge has not been validated (`claude/04_results.md`).
 
 ## Known limitations
 These apply to the v2 pipeline (the first run, `data/pilot_v1/`, had more: T0 without history, 4 attack prompts per strategy, 3 non-student failed attempts).

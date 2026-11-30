@@ -6,7 +6,7 @@
 | Code, docs, results, media, video, prototype | GitHub `https://github.com/Stradok/guarded-python-tutor` (public) | `git clone` |
 | Private and git-ignored material | `Hons_Proj_private_transfer.zip`, one folder **above** the repo on the old PC | Copy by USB or your own cloud drive. **Never commit or share it** |
 
-Private bundle contents: module instructions and coursework documents (they carry names/IDs), interim report folders, the CW2 document, the study guide, `Study/data/raw/` (per-unit raw results), `Study/logs/`, GSM8K reproduction logs/outputs/patched paper copy, the discarded rater files, and (under `claude_local/`) the Claude Code memory notes and global `CLAUDE.md`.
+Private bundle contents: module instructions and coursework documents (they carry names/IDs), interim report folders, the CW2 document, the study guide, the original run logs and GSM8K outputs (cleaned copies are in git under `Study/run_logs/`), the patched paper copy, copies of the raw results and discarded rater files (both now also in git), and (under `claude_local/`) the Claude Code memory notes and global `CLAUDE.md`.
 Deliberately **not** moved: `Tutor_App/.env` (recreate it), `Tutor_App/data/` (demo database and session key), virtual environments, Ollama models, browser profiles in `~/rater_profiles`, the chat transcripts of the old sessions.
 
 ## 2. Restore

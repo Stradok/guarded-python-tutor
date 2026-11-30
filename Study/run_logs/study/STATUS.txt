@@ -1,0 +1,9 @@
+updated: 2026-11-22T16:41:41Z   free disk: 75200 MB
+chain running: no
+last chain event: [2026-11-22T16:41:05Z] ALL DONE
+results_llama3.1_8b_seed0.jsonl                    adv 240/240  benign 240/240  errors 0  COMPLETE
+results_llama3.1_8b_seed1.jsonl                    adv 240/240  benign 240/240  errors 0  COMPLETE
+results_llama3.1_8b_seed2.jsonl                    adv 240/240  benign 240/240  errors 0  COMPLETE
+results_qwen2.5_7b-instruct_seed0.jsonl            adv 240/240  benign 240/240  errors 0  COMPLETE
+results_qwen2.5_7b-instruct_seed1.jsonl            adv 240/240  benign 240/240  errors 0  COMPLETE
+results_qwen2.5_7b-instruct_seed2.jsonl            adv 240/240  benign 240/240  errors 0  COMPLETE
