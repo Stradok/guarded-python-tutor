@@ -21,7 +21,8 @@ You are taking over this project. Before changing anything:
    coursework documents, names, emails or student IDs. Never claim something passes without running it
    (Tutor_App tests: 169; Study tests: 37). Do not change experiment settings. Model-written code runs only in the sandbox.
    Keep answers short and direct.
-6. On a new computer follow claude/17_new_pc_setup.md. Private files are in Hons_Proj_private_transfer.zip, not in git.
+6. On a new computer follow claude/17_new_pc_setup.md. Coursework documents are only in the private companion repository
+   (Stradok/guarded-python-tutor-private, invitation only; folder private/) and in Hons_Proj_private_transfer.zip.
 Finish by telling me the current state in a few lines and asking what to do next.
 ```
 

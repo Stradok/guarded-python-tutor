@@ -30,7 +30,8 @@ Produced in a separate Claude session from `media/PROMPT_for_claude_code_video.m
 ## What is deliberately not in this repository
 | Item | Why | Where it is |
 |---|---|---|
-| Module documents, ethics guide, sample reports, interim report and coursework files | Names and IDs, other students' work, meeting passcodes; the repository is public | `Hons_Proj_private_transfer.zip` (copy it by hand) |
+| Interim report, coursework files, module documents | Names and student ID; this repository is public | Private repository `guarded-python-tutor-private` and `Hons_Proj_private_transfer.zip` |
+| Sample reports (other students' work) and the ethics guide (meeting passcode) | Not ours to share; passcode | The transfer zip only |
 | The owner's global Claude instructions | Private | Same zip, `claude_local/` |
 | `.env`, demo database, session secret | Secrets | Recreate |
 | Virtual environments, Ollama models | Large, re-downloadable (`17_new_pc_setup.md`) | — |

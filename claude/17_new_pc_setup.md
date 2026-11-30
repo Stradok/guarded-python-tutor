@@ -9,6 +9,8 @@
 Private bundle contents: module instructions and coursework documents (they carry names/IDs), interim report folders, the CW2 document, the study guide, the original run logs and GSM8K outputs (cleaned copies are in git under `Study/run_logs/`), the patched paper copy, copies of the raw results and discarded rater files (both now also in git), and (under `claude_local/`) the Claude Code memory notes and global `CLAUDE.md`.
 Deliberately **not** moved: `Tutor_App/.env` (recreate it), `Tutor_App/data/` (demo database and session key), virtual environments, Ollama models, browser profiles in `~/rater_profiles`, the chat transcripts of the old sessions.
 
+Since 2026-11-30 there is also a **private** repository, `Stradok/guarded-python-tutor-private`: the same project plus the coursework documents under `private/` (see its `private/README.md`). Push project changes to the public repository and pull them into the private one; never copy `private/` into the public one.
+
 ## 2. Restore
 ```bash
 git clone https://github.com/Stradok/guarded-python-tutor.git Hons_Proj && cd Hons_Proj

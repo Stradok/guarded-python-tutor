@@ -2,6 +2,7 @@
 
 **How to use:** give this file to any AI assistant (Claude, ChatGPT or another) or person who needs to understand the project. It is self-contained. State as of **2026-11-30**.
 Repository (public): `https://github.com/Stradok/guarded-python-tutor`. Deeper detail is in its `claude/` folder.
+A private companion, `Stradok/guarded-python-tutor-private` (invitation only), holds the same project plus the coursework documents, which carry personal details.
 
 ## 0. Rules for an AI reading this
 - Use only the numbers here or in the repository. Do not invent results, participants or ratings.
