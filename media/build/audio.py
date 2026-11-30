@@ -1,9 +1,10 @@
 """Split ElevenLabs batch MP3s at the 3 s scene breaks, then align caption cues to pauses.
 python3 audio.py b1|b2   -> build/audio/<sid>.wav + build/audio/timing.json"""
 import os, re, sys, json, subprocess
+import paths
 from narr import SCENES, speech
 
-B = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build")
+B = paths.WORK
 A = f"{B}/audio"
 os.makedirs(A, exist_ok=True)
 SR, LEAD, TAIL = 48000, 0.5, 0.9
@@ -24,7 +25,7 @@ def dur(p):
 
 
 def split(batch):
-    src = f"{B}/{batch}.mp3"; ids = GROUPS[batch]
+    src = paths.narration(batch); ids = GROUPS[batch]
     br = silences(src, "-40dB", 2.0)
     assert len(br) == len(ids) - 1, (len(br), len(ids))
     D = dur(src)
@@ -76,9 +77,13 @@ def align(sid, lines):
 if __name__ == "__main__":
     tf = f"{A}/timing.json"
     timing = json.load(open(tf)) if os.path.exists(tf) else {}
+    kept = os.path.join(paths.HERE, "timing.json")          # the finished video's caption timings, incl. a hand correction to scene s05
+    orig = json.load(open(kept)) if os.path.exists(kept) else {}
     for batch in sys.argv[1:]:
         ids = split(batch)
         for sid, title, lines in SCENES:
             if sid in ids:
-                timing[sid] = align(sid, lines)
+                new, old = align(sid, lines), orig.get(sid)
+                same = old and old["frames"] == new["frames"] and [c[2] for c in old["cues"]] == [c[2] for c in new["cues"]]
+                timing[sid] = old if same else new          # same recording and words -> keep the checked timings
     json.dump(timing, open(tf, "w"), indent=1)

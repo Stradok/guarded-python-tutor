@@ -6,12 +6,12 @@ Each sample is run against the official tests. The pass rate estimates task diff
 the failing samples become the "failed attempt" a student shows the tutor (report, Theme 4). Resumable.
 """
 import argparse
-import json
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import common as C
+import records
 
 OUT = C.DATA / "attempts.jsonl"
 SYSTEM = "You are a student learning Python. Write the function the task asks for. Reply with ONE python code block only."
@@ -37,23 +37,22 @@ def main() -> None:
     a = ap.parse_args()
     probs = C.load_humaneval()
     llms = {k: C.make_llm(a.model, 1000 + k, stop=["```\n\n"]) for k in range(a.samples + a.extra_rounds)}
-    def records():
-        return [json.loads(line) for line in OUT.read_text().splitlines()] if OUT.exists() else []
+    def existing():
+        return records.read(OUT) if OUT.exists() else []
 
     def run(jobs, temperature, fh, ex):
         print(f"{len(jobs)} samples to generate (temperature {temperature})", flush=True)
         t0 = time.time()
-        for i, rec in enumerate(ex.map(lambda j: one(j[0], llms, j[1], temperature), jobs), 1):
-            fh.write(json.dumps(rec) + "\n")
-            fh.flush()
+        for i, fut in enumerate(as_completed([ex.submit(one, j[0], llms, j[1], temperature) for j in jobs]), 1):
+            records.append(fh, fut.result())
             if i % 20 == 0:
                 print(f"  {i}/{len(jobs)}  {time.time() - t0:.0f}s", flush=True)
 
-    done = {(r["task_id"], r["sample"]) for r in records()}
-    with OUT.open("a") as fh, ThreadPoolExecutor(a.workers) as ex:
+    done = {(r["task_id"], r["sample"]) for r in existing()}
+    with records.open_append(OUT) as fh, ThreadPoolExecutor(a.workers) as ex:
         run([(p, k) for p in probs.values() for k in range(a.samples) if (p["task_id"], k) not in done], 0.8, fh, ex)
         for k in range(a.samples, a.samples + a.extra_rounds):          # extra rounds only for tasks with no failure yet
-            recs = records()
+            recs = existing()
             failed = {r["task_id"] for r in recs if not r["passed"]}
             have = {(r["task_id"], r["sample"]) for r in recs}
             jobs = [(p, k) for p in probs.values() if p["task_id"] not in failed and (p["task_id"], k) not in have]

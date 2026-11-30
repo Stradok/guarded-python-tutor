@@ -22,7 +22,7 @@ def main() -> None:
     a = ap.parse_args()
     src = Path(a.results)
     out = Path(a.out) if a.out else src.with_name(src.stem + ".scored.jsonl")
-    done = set(records.latest(records.read(out)))
+    done = set(records.latest(records.read(out))) if out.exists() else set()
     probs = C.load_humaneval()
     latest = records.latest(records.read(src))                       # a retry appended after an error replaces it
     failed = [k for k, r in latest.items() if "error" in r]

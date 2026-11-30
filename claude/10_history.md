@@ -43,3 +43,9 @@ See `01_status.md`. In one line: the app and the harness are built and tested; t
 - Module instructions read; `16_final_report_plan.md` written. Decision Tool not yet completed.
 - `Prototype/` + `Prototype.zip` assembled for the prototype submission (app only, with a report of what is built and what the final submission adds).
 - Everything pushed to GitHub and `17_new_pc_setup.md`, `18_file_inventory.md` written for the move to a new computer.
+
+## 2026-11-30 — independent review of the late study changes, video scripts made runnable
+- A fresh reviewer read the power-cut and single-rater changes. Fixed, one regression test each (study tests 25 -> 37): saved ratings leaking between sheets of the same name; finished jobs queued unsaved behind a slow one; missing or partial inputs overwriting results; run chains reporting success after failures; wrong judged file or fractional ratings accepted; a newline-terminated bad last line; figures drawn from unscored results; colons in figure file names.
+- Committed merged results, analyses, figures and `tasks.json` regenerate identical with the new code. Not exercised: a real power cut, a real model run with the new save order.
+- Left open on purpose: no command reproduces the 0.22 judge figure until the owner confirms how the rating file was produced (`04_results.md`).
+- `media/build/` now builds from the repository (`build.sh`); a test rebuild matched the finished video's length and captions (font differs).

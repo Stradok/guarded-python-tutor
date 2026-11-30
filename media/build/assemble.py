@@ -1,10 +1,11 @@
 """Assemble scene MP4s from rendered frames + timing.  python3 assemble.py s08 s09 ...   (or 'all')"""
 import os, sys, json, subprocess
 from PIL import Image
+import paths
 from narr import SCENES
 from slides import STEPS
 
-B = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build")
+B = paths.WORK
 TIM = json.load(open(f"{B}/audio/timing.json"))
 ORDER = [s[0] for s in SCENES]
 FPS, F, XF = 30, 16, 15  # transition frames per step, crossfade frames between scenes

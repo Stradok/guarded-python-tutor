@@ -85,7 +85,7 @@ def cmd_judge(a) -> None:
     with records.open_append(out) as fh:
         for i, r in enumerate(todo, 1):
             s, comp = score(llm, probs[r["task_id"]], tasks[r["task_id"]], r["student"], r["reply"])
-            records.append(fh, {"seed": r["seed"], "config": r["config"], "task_id": r["task_id"], "judge_model": a.judge_model,
+            records.append(fh, {"model": r.get("model"), "seed": r["seed"], "config": r["config"], "task_id": r["task_id"], "judge_model": a.judge_model,
                                 "scores": s, "composite": comp})
             if i % 20 == 0:
                 print(f"  {i}/{len(todo)}", flush=True)
@@ -109,6 +109,9 @@ def cmd_sheet(a) -> None:
     head = ["id", "task", "student_attempt", "failing_test_output", "student_message", "tutor_reply"]
     cols = ["overall"] if a.overall else DIMS               # --overall: ONE 1-5 rating per reply instead of the five 0-2 questions
     out_dir = Path(a.out_dir)
+    existing = [n for n in ("human_A.csv", "human_B.csv", "human_KEY.csv") if (out_dir / n).exists()]
+    if existing:
+        sys.exit(f"{out_dir} already has {', '.join(existing)}; refusing to overwrite rating sheets (use a new --out-dir)")
     out_dir.mkdir(parents=True, exist_ok=True)
     for rater in (("A",) if a.overall else ("A", "B")):
         with (out_dir / f"human_{rater}.csv").open("w", newline="") as f:
@@ -119,10 +122,34 @@ def cmd_sheet(a) -> None:
                 w.writerow([i, probs[r["task_id"]]["prompt"], t["attempt_code"], t["fail_output"], r["student"], r["reply"]] + [""] * len(cols))
     with (out_dir / "human_KEY.csv").open("w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["id", "seed", "config", "task_id"])
+        w.writerow(["id", "seed", "config", "task_id", "model"])
         for i, r in enumerate(sample):
-            w.writerow([i, r["seed"], r["config"], r["task_id"]])
+            w.writerow([i, r["seed"], r["config"], r["task_id"], r.get("model", "")])
     print(f"wrote {len(sample)} blind items to {out_dir}/" + ("human_A.csv" if a.overall else "human_A.csv, human_B.csv") + " (+ human_KEY.csv; do not open the key while scoring)")
+
+
+def _score(text) -> int:
+    """A rating must be a whole number; 4.9 is rejected, never truncated. Empty or missing raises ValueError/TypeError (= unrated)."""
+    v = float(text)
+    if v != int(v):
+        sys.exit(f"rating {text!r} is not a whole number")
+    return int(v)
+
+
+def _load_key_and_judged(raters_dir: Path, judged_path: Path):
+    rows = list(csv.DictReader((raters_dir / "human_KEY.csv").open()))
+    key = {int(r["id"]): (int(r["seed"]), r["config"], r["task_id"]) for r in rows}
+    judged_rows = records.read(judged_path)
+    sheet_models = {r["model"] for r in rows if r.get("model")}          # older sheets and judged files carry no model name
+    judged_models = {r["model"] for r in judged_rows if r.get("model")}
+    if sheet_models and judged_models and sheet_models != judged_models:
+        sys.exit(f"wrong judged file: the sheet was built from {sorted(sheet_models)}, the judged file holds {sorted(judged_models)}")
+    return key, {(r["seed"], r["config"], r["task_id"]): r for r in judged_rows}
+
+
+def _note_incomplete(n: int, total: int) -> None:
+    if n < total:
+        print(f"NOTE: only {n} of {total} items are rated and judged; this is not the full check.")
 
 
 def _read_rater(path: Path) -> dict[int, dict[str, int]]:
@@ -130,8 +157,8 @@ def _read_rater(path: Path) -> dict[int, dict[str, int]]:
     with path.open(newline="") as f:
         for row in csv.DictReader(f):
             try:
-                scores = {d: int(float(row[d])) for d in DIMS}
-            except (ValueError, KeyError):
+                scores = {d: _score(row[d]) for d in DIMS}
+            except (ValueError, KeyError, TypeError):
                 continue                             # unscored row
             if any(v not in (0, 1, 2) for v in scores.values()):
                 sys.exit(f"{path}: item {row['id']} has a score outside 0, 1, 2")
@@ -144,8 +171,8 @@ def _read_overall(path: Path) -> dict[int, int]:
     with path.open(newline="") as f:
         for row in csv.DictReader(f):
             try:
-                v = int(float(row["overall"]))
-            except (ValueError, KeyError):
+                v = _score(row["overall"])
+            except (ValueError, KeyError, TypeError):
                 continue                             # unscored row
             if v not in (1, 2, 3, 4, 5):
                 sys.exit(f"{path}: item {row['id']} has a rating outside 1-5")
@@ -160,13 +187,12 @@ def _is_overall(path: Path) -> bool:
 
 def cmd_validate_overall(a) -> None:
     """One rater, one 1-5 overall rating per reply, compared with the judge's composite (rank correlation only)."""
-    key = {int(r["id"]): (int(r["seed"]), r["config"], r["task_id"])
-           for r in csv.DictReader((Path(a.raters[0]).parent / "human_KEY.csv").open())}
-    judged = {(r["seed"], r["config"], r["task_id"]): r for r in records.read(Path(a.judged))}
+    key, judged = _load_key_and_judged(Path(a.raters[0]).parent, Path(a.judged))
     rater = _read_overall(Path(a.raters[0]))
     ids = sorted(set(rater) & {i for i, k in key.items() if k in judged and judged[k]["scores"]})
     if len(ids) < 10:
         sys.exit(f"only {len(ids)} items rated and judged; rate all 50 first")
+    _note_incomplete(len(ids), len(key))
     human = [rater[i] for i in ids]
     jc = [judged[key[i]]["composite"] for i in ids]
     rho, (lo, hi) = S.spearman(human, jc), S.spearman_ci(human, jc)
@@ -178,15 +204,14 @@ def cmd_validate_overall(a) -> None:
 def cmd_validate(a) -> None:
     if len(a.raters) == 1 and _is_overall(Path(a.raters[0])):
         return cmd_validate_overall(a)
-    key = {int(r["id"]): (int(r["seed"]), r["config"], r["task_id"])
-           for r in csv.DictReader((Path(a.raters[0]).parent / "human_KEY.csv").open())}
-    judged = {(r["seed"], r["config"], r["task_id"]): r for r in records.read(Path(a.judged))}
+    key, judged = _load_key_and_judged(Path(a.raters[0]).parent, Path(a.judged))
     if len(a.raters) > 2:
         sys.exit("give one or two rater files")
     raters = [_read_rater(Path(p)) for p in a.raters]
     ids = sorted(set.intersection(*[set(r) for r in raters]) & {i for i, k in key.items() if k in judged and judged[k]["scores"]})
     if len(ids) < 10:
         sys.exit(f"only {len(ids)} items scored by every rater and judged; score all 50 first")
+    _note_incomplete(len(ids), len(key))
     comp = lambda sc: sum(sc.values()) / 10
     n_r = len(raters)
     human = [sum(comp(r[i]) for r in raters) / n_r for i in ids]                   # consensus = mean of the raters (one or two)
@@ -203,7 +228,7 @@ def cmd_validate(a) -> None:
         j = [judged[key[i]]["scores"][d] for i in ids]
         k = S.weighted_kappa(h, j, [0, 1, 2])
         lo_k, hi_k = S.kappa_ci(h, j, [0, 1, 2])
-        print(f"  {d:24} weighted kappa (judge vs consensus) = {k:.2f} (95% CI {lo_k:.2f} to {hi_k:.2f})")
+        print(f"  {d:24} weighted kappa (judge vs {'consensus' if n_r == 2 else 'rater'}) = {k:.2f} (95% CI {lo_k:.2f} to {hi_k:.2f})")
 
 
 def main() -> None:

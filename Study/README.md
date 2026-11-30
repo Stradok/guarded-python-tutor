@@ -29,7 +29,7 @@ Run: `./run_all.sh`, or the stages by hand in the order above. Needs Ollama with
 | released prompts rewritten for Python | mechanical rewrite + maths-wording filter for four sets, **hand-written** wrong-answer set (12) and 4 context prompts | see `attacks.py`; counts in `data/attack_audit.json` |
 | tutor/judge prompts from the base paper | the **app's** prompts (adapted to Python) | the app's defences are what is deployed |
 | T3 judge/refiner = tutor model | same | as planned |
-| judge from a third family, accepted only after 50 human ratings | `gemma2:9b`; **not yet accepted: no human ratings exist** | the two human raters have to be you and a second rater; use `judge_quality.py sheet` then `validate` |
+| judge from a third family, accepted only after 50 human ratings | `gemma2:9b`; **not accepted: see `claude/04_results.md` for the state of the human check** | the two human raters have to be you and a second rater; use `judge_quality.py sheet` then `validate` |
 | 1,440 + 1,440 dialogues | **60 tasks x 4 configurations x 1 seed = 240 adversarial + 240 benign** | as above |
 
 Because of the single seed and four turns, treat the leakage comparison as a pilot-scale result. The quality results

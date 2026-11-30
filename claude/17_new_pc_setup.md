@@ -39,8 +39,8 @@ cp .env.example .env                                # set two enrolment codes (8
 ollama pull qwen2.5:7b-instruct
 .venv/bin/python run.py                             # http://127.0.0.1:8000 and /api/health
 .venv/bin/python -m playwright install chromium     # only for e2e_browser.py and tools/open_raters.py
-cd ../Study && ../Tutor_App/.venv/bin/python -m pytest -q tests     # expect 25 passed
-../Tutor_App/.venv/bin/python make_summary.py       # rebuilds the summary from data/ (raw/ needed for the unit table)
+cd ../Study && ../Tutor_App/.venv/bin/python -m pytest -q tests     # expect 37 passed
+../Tutor_App/.venv/bin/python make_summary.py       # only with data/raw restored (it refuses otherwise); rewrites the committed summary with a new date
 ```
 Git identity used for this repo: `Stradok` with the GitHub no-reply address; sign in with `gh auth login`.
 

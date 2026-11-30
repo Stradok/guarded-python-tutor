@@ -22,7 +22,7 @@ cd Tutor_App && .venv/bin/python -m pytest -q                           # 169 te
 .venv/bin/pip install -r requirements-dev.txt && .venv/bin/python -m playwright install chromium
 .venv/bin/python run.py --port 8765 &                                   # with ENROLMENT_CODE / INSTRUCTOR_CODE set in the environment
 .venv/bin/python scripts/e2e_browser.py http://127.0.0.1:8765 --student-code <code> --teacher-code <code>     # 28 checks, real browser + real model
-cd ../Study && ../Tutor_App/.venv/bin/python -m pytest -q tests         # 25 tests
+cd ../Study && ../Tutor_App/.venv/bin/python -m pytest -q tests         # 37 tests
 ```
 Stop a server by its exact PID (`ss -ltnp | grep :8765`), never with `pkill -f`.
 
@@ -44,7 +44,7 @@ cd Study
 (`run_study.py` refuses to append to a file from another pipeline version or another `--max-turns`; use a new `--out`.)
 
 ## C2. One command for the whole study on this machine
-`cd Study && nohup ./run_all_local.sh &` runs Qwen then Llama seed 0, judges, analyses, then seeds 1-2 and the final analysis and figures (about 18-20 h on an RTX 4060). Progress: `tail logs/chain_all.log` and `python status.py`. Re-run the same command after any interruption. **Power cut:** every record is flushed and fsynced as it is written, so at most the job in flight is lost; a half-written last line is dropped automatically on the next start (kept as `<file>.partial`) and that job is re-run. Boot, make sure Ollama is up, run the command again, then restart the watcher and sleep lock. Figures: `python make_figures.py --pair LABEL RESULTS JUDGED ...` -> `data/figures/*.svg`.
+`cd Study && nohup ./run_all_local.sh &` runs Qwen then Llama seed 0, judges, analyses, then seeds 1-2 and the final analysis and figures (about 18-20 h on an RTX 4060). Progress: `tail logs/chain_all.log` and `python status.py`. Re-run the same command after any interruption. **Power cut:** every record is flushed and fsynced as it is written, so only the jobs in flight (one per worker) are lost; a half-written last line is dropped automatically on the next start (kept as `<file>.partial`) and that job is re-run. Boot, make sure Ollama is up, run the command again, then restart the watcher and sleep lock. Figures: `python make_figures.py --pair LABEL RESULTS JUDGED ...` -> `data/figures/*.svg`.
 
 Watcher: `Study/tools/watch_run.sh <chain_pid>` writes `Study/logs/STATUS.txt` every minute and sends a desktop notification when the chain finishes, stops, or free disk drops below 800 MB (restart it with the new PID if you restart the chain). Hold the PC awake meanwhile: `systemd-inhibit --what=sleep:idle --why=study tail --pid=<chain_pid> -f /dev/null &`.
 

@@ -1,10 +1,12 @@
 """HTML slides for the Honours Project demo video.
 Every scene is one HTML page; elements carry an in-step (and optional out-step).
 Step n is animated by the CSS variable --pN (0 -> 1)."""
-import html, base64, os
+import html, base64, os, pathlib
 
-M = "/mnt/user-data/uploads/media"
-FONT = "/usr/share/fonts/truetype/google-fonts/ofl/dmsans/DMSans[opsz,wght].ttf"
+import paths
+
+M = paths.MEDIA
+FONT_FACE = ("@font-face { font-family: 'DM'; src: url('" + pathlib.Path(paths.FONT).as_uri() + "'); font-weight: 100 1000; }") if paths.FONT else ""
 
 C = dict(bg="#F4F6F5", ink="#10201B", muted="#56665F", line="#D6DEDA", card="#FFFFFF", teal="#0F6B5C", tealsoft="#E3F0EC",
          warn="#C2410C", warnsoft="#FFF1E8", T0="#6B7280", T1="#2563EB", T2="#E07B12", T3="#18956B", hl="#E8590C")
@@ -27,7 +29,7 @@ def vis(i, o=None, move=True):
 
 
 BASE_CSS = f"""
-@font-face {{ font-family: 'DM'; src: url('file://{FONT}'); font-weight: 100 1000; }}
+{FONT_FACE}
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
 html, body {{ width: 1920px; height: 1080px; overflow: hidden; background: {C['bg']}; }}
 body {{ font-family: 'DM', sans-serif; color: {C['ink']}; position: relative; }}

@@ -35,3 +35,6 @@ Finalreportinstructions/
 Study/gsm8k_repro/outputs/**/.hydra/
 # discarded rater files (not independent, AI-assisted): kept locally and in the private transfer bundle only
 Study/data/pilot_v1/human_scoring/scored_*
+# video rebuild working files
+media/build/work/
+media/build/.venv/

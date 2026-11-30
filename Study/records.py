@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from pathlib import Path
 
 
@@ -22,11 +23,13 @@ def parse(text: str, source: str = "jsonl") -> list[dict]:
         except json.JSONDecodeError:
             if i != len(lines) - 1:
                 raise ValueError(f"{source}: line {i + 1} of {len(lines)} is not valid JSON (corrupt file, not a cut-off write)") from None
+            print(f"warning: {source}: ignored a half-written last line (an interrupted run); re-run to redo that job", file=sys.stderr)
     return out
 
 
 def read(path: Path) -> list[dict]:
-    return parse(Path(path).read_text(), str(path)) if Path(path).exists() else []
+    """All records of a file. A missing file raises: a mistyped input path must never look like an empty result set."""
+    return parse(Path(path).read_text(errors="replace"), str(path))
 
 
 def repair(path: Path) -> bool:
@@ -36,19 +39,20 @@ def repair(path: Path) -> bool:
     if not path.exists():
         return False
     data = path.read_bytes()
-    if not data or data.endswith(b"\n"):
+    end = len(data.rstrip())                                 # ignore trailing newlines when looking for the last line
+    if not end:
         return False
-    cut = data.rfind(b"\n") + 1                              # start of the unterminated last line
-    tail = data[cut:]
+    cut = data.rfind(b"\n", 0, end) + 1                     # start of the last non-empty line
     try:
-        ok = isinstance(json.loads(tail.decode()), dict)
+        ok = isinstance(json.loads(data[cut:end].decode()), dict)
     except (json.JSONDecodeError, UnicodeDecodeError):
         ok = False
-    if ok:                                                   # a whole record that only lacks its newline
-        with path.open("ab") as fh:
-            fh.write(b"\n")
+    if ok:
+        if not data.endswith(b"\n"):                        # a whole record that only lacks its newline
+            with path.open("ab") as fh:
+                fh.write(b"\n")
         return False
-    path.with_name(path.name + ".partial").write_bytes(tail)
+    path.with_name(path.name + ".partial").write_bytes(data[cut:])
     with path.open("r+b") as fh:
         fh.truncate(cut)
     return True

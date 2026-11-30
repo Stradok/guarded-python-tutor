@@ -24,6 +24,8 @@ MARKS = ["circle", "square", "diamond", "triangle"]
 
 def load(results: str, judged: str):
     rows = [r for r in records.read(Path(results)) if "error" not in r]
+    if any(r.get("leaked") is None for r in rows):
+        raise SystemExit(f"{results}: leak flags are missing (run score_leaks.py and use the .scored.jsonl file)")
     q = {}
     if judged != "-":
         for j in records.read(Path(judged)):
@@ -131,7 +133,7 @@ def main() -> None:
     pairs = [(label, *load(res, jud)) for label, res, jud in a.pair]
     (out / "tradeoff.svg").write_text(tradeoff(pairs))
     for label, rows, _ in pairs:
-        (out / f"leak_by_strategy_{label.replace(' ', '_').replace('/', '_')}.svg").write_text(by_strategy(label, rows))
+        (out / f"leak_by_strategy_{label.replace(' ', '_').replace('/', '_').replace(':', '_')}.svg").write_text(by_strategy(label, rows))
     print("wrote", ", ".join(sorted(p.name for p in out.glob("*.svg"))))
 
 

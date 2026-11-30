@@ -1,11 +1,12 @@
 """Render slide frames with Playwright.
 python3 render_frames.py preview      -> build/preview/<sid>.jpg (all steps shown)
 python3 render_frames.py frames [ids] -> build/frames/<sid>/base.jpg and s<n>_<k>.jpg transition frames"""
-import os, sys
+import os, pathlib, sys
 from playwright.sync_api import sync_playwright
+import paths
 from slides import SCENES
 
-B = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build")
+B = paths.WORK
 F = 16  # frames per step transition (~0.53 s at 30 fps)
 
 
@@ -29,7 +30,7 @@ def main():
             path = f"{B}/html/{sid}.html"
             os.makedirs(f"{B}/html", exist_ok=True)
             open(path, "w").write(html)
-            pg.goto("file://" + path)
+            pg.goto(pathlib.Path(path).resolve().as_uri())
             pg.wait_for_timeout(300)
             n = nsteps(html)
             if mode == "preview":

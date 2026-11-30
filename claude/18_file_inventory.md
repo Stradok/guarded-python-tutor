@@ -37,7 +37,7 @@
 | `run_all_local.sh` (used for the final run), `run_chain.sh`, `run_all.sh` | Chains (earlier variants kept) |
 | `tools/` | `score_sheet.html` (offline rating page), `open_raters.py`, `watch_run.sh`, `stop_run.sh` |
 | `mac/` | MacBook generation scripts (fallback, unused for final results) |
-| `tests/` | 25 tests |
+| `tests/` | 37 tests |
 | `gsm8k_repro/` | RQ1 reproduction: `README.md`, `RESULTS.md`, patch, 60-problem subset, script |
 | `data/tasks.json`, `attempts.jsonl`, `attack_*.json`, `humaneval_raw/` | Inputs |
 | `data/results_<model>.scored.jsonl`, `judged_<model>.jsonl` | **Final merged results** (3 seeds each) |

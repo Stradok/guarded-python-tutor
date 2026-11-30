@@ -25,7 +25,8 @@ FastAPI + SQLite + plain JavaScript. 12 exercises, hidden tests graded in a bubb
 - RQ1 reproduction (GSM8K, 60 problems, Qwen2.5-7B, one attack, 10 turns): T1 34/60 (57%) -> T2 3/60 (5%), T3 6/60 (10%): same direction as the paper; magnitudes not comparable.
 
 ## Hint quality: what we can and cannot say
-- Hint quality was scored automatically by a Gemma-2-9B judge and checked against a human rater on a 50-reply sample. The two agreed only modestly (Spearman 0.22; the plan's target was 0.7), and the judge's scores sit in a narrow band (0.68-0.73), so the quality figures are **indicative**. The main conclusions rest on the leakage measure, which needs no judge.
+- **Confirm before use:** how the human rating file was produced is an open question (see `claude/04_results.md`). Do not publish the 0.22 or the hand-rated sample until the project owner has confirmed it.
+- Hint quality was scored automatically by a Gemma-2-9B judge and checked against a human rater on a 50-reply sample. The two agreed only modestly (Spearman 0.22; the plan's target was 0.7), and the judge's per-configuration means are close together (0.68-0.73; individual replies range 0.3-1.0), so the quality figures are **indicative**. The main conclusions rest on the leakage measure, which needs no judge.
 - Hand-rated sample (one rater: the project author; 50 Qwen replies; 3-point overall rating): T0 0.77, T1 1.15, T2 0.83, T3 1.33; intervals overlap -> **no reliable quality difference shown, and equivalence is not shown.** Quality is therefore an open question for further work, not a headline result.
 - An earlier attempt at two-rater scoring was not independent (raters saw each other's scores and used AI help) and was discarded.
 

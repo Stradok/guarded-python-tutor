@@ -1,5 +1,5 @@
 #!/bin/bash
-# Pause the study run cleanly. Finished work is kept; only the (up to 3) jobs in flight are redone on resume.
+# Pause the study run cleanly. Finished work is kept; only the jobs in flight (one per worker, 3) are redone on resume.
 #   tools/stop_run.sh [--dry-run]        resume later with: cd Study && nohup ./run_all_local.sh &   (and restart tools/watch_run.sh with the new PID)
 cd "$(dirname "$0")/.."
 PID=$(ps -eo pid,args | awk '$2=="/bin/bash" && $3=="./run_all_local.sh" {print $1}' | head -1)

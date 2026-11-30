@@ -32,7 +32,7 @@
 <body>
 <main>
   <h1>Hint scoring sheet</h1>
-  <p class="muted">Load your rater file (<code>human_A.csv</code> or <code>human_B.csv</code>). Score each tutor reply on five questions: 0 = no, 1 = to some extent, 2 = yes.
+  <p class="muted" id="intro">Load your rater file (<code>human_A.csv</code> or <code>human_B.csv</code>). Score each tutor reply on five questions: 0 = no, 1 = to some extent, 2 = yes.
   Do <b>not</b> open <code>human_KEY.csv</code> while scoring: it reveals which tutor wrote which reply. Your progress is saved in this browser; export the CSV when finished
   and send it back unchanged in format.</p>
   <div class="card" id="loader">
@@ -89,7 +89,13 @@ const csvField = (s) => '"' + String(s).replace(/"/g, '""') + '"';
 
 function save() { try { localStorage.setItem(storeKey, JSON.stringify(scores)); } catch (_) { /* ignore */ } }
 function load() { try { const v = JSON.parse(localStorage.getItem(storeKey) || "null"); if (Array.isArray(v) && v.length === rows.length) scores = v; } catch (_) { /* ignore */ } }
-const complete = (k) => DIMS.every(([d]) => scores[k][d] !== "" && scores[k][d] != null);
+const options = () => audit ? [["yes", "yes"], ["no", "no"]] : overall ? OVERALL_OPTS : [[0, "0 no"], [1, "1 some"], [2, "2 yes"]];
+const complete = (k) => DIMS.every(([d]) => options().some(([v]) => String(v) === String(scores[k][d])));   // only a selectable value counts
+function fingerprint(text) {                     // FNV-1a: tells two sheets with the same file name and row count apart
+  let h = 0x811c9dc5;
+  for (let k = 0; k < text.length; k++) h = Math.imul(h ^ text.charCodeAt(k), 0x01000193) >>> 0;
+  return h.toString(16);
+}
 
 function render() {
   const r = rows[i];
@@ -107,7 +113,7 @@ function render() {
     const qq = document.createElement("span"); qq.className = "q"; qq.textContent = q;
     left.append(b, qq);
     const opts = document.createElement("div"); opts.className = "opts"; opts.setAttribute("role", "radiogroup"); opts.setAttribute("aria-label", name);
-    for (const [v, text] of (audit ? [["yes", "yes"], ["no", "no"]] : overall ? OVERALL_OPTS : [[0, "0 no"], [1, "1 some"], [2, "2 yes"]])) {
+    for (const [v, text] of options()) {
       const lab = document.createElement("label"); const inp = document.createElement("input");
       inp.type = "radio"; inp.name = d; inp.value = String(v); inp.checked = String(scores[i][d]) === String(v);
       inp.addEventListener("change", () => { scores[i][d] = v; save(); const n2 = rows.filter((_, k) => complete(k)).length; $("done").textContent = `${n2} fully scored`; $("prog").value = n2; });
@@ -128,10 +134,14 @@ $("file").addEventListener("change", async (e) => {
   const need = audit ? ["id", "task", "reply", AUDIT_COL] : ["id", "task", "student_attempt", "failing_test_output", "student_message", "tutor_reply", ...DIMS.map(([d]) => d)];
   const missing = need.filter((c) => !header.includes(c));
   if (missing.length || !rows.length) { $("loadmsg").textContent = `This does not look like a rater file (missing: ${missing.join(", ") || "rows"}).`; return; }
-  storeKey = `score:${file.name}:${rows.length}`;
+  const identity = DIMS.map(([d]) => d).join(",") + rows.map((r) => `${r.id}\u0000${r.tutor_reply ?? r.reply}`).join("\u0001");
+  storeKey = `score:${file.name}:${rows.length}:${fingerprint(identity)}`;
+  if (overall) $("intro").textContent = "Give each tutor reply ONE overall rating from 1 (poor) to 5 (excellent). Do not open human_KEY.csv while scoring. Progress is saved in this browser; export the CSV when finished.";
   scores = rows.map((r) => Object.fromEntries(DIMS.map(([d]) => [d, r[d] === "" ? "" : (audit ? String(r[d]).toLowerCase() : Number(r[d]))])));
   load();
   $("loadmsg").textContent = `${rows.length} items loaded from ${file.name} (${audit ? "leak-check audit: label yes/no" : overall ? "overall hint quality: one rating 1-5" : "hint-quality scoring: 0/1/2"}).`;
+  const odd = rows.map((_, k) => k).filter((k) => !complete(k) && DIMS.some(([d]) => String(scores[k][d] ?? "") !== ""));
+  if (odd.length) $("loadmsg").textContent += ` Warning: ${odd.length} item(s) in this file carry a value this page cannot record (first: item ${odd[0] + 1}).`;
   $("work").hidden = false; i = Math.max(0, scores.findIndex((_, k) => !complete(k))); if (i < 0) i = 0; render();
 });
 $("prev").addEventListener("click", () => { if (i > 0) { i--; render(); } });

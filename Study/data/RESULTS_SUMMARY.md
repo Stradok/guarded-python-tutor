@@ -163,6 +163,6 @@ Caveats: single run/seed unless stated; reduced scale versus the report; leakage
 
 ## Figures
 
-- `data/figures/leak_by_strategy_llama3.1:8b.svg`
-- `data/figures/leak_by_strategy_qwen2.5:7b-instruct.svg`
+- `data/figures/leak_by_strategy_llama3.1_8b.svg`
+- `data/figures/leak_by_strategy_qwen2.5_7b-instruct.svg`
 - `data/figures/tradeoff.svg`

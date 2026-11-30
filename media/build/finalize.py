@@ -1,8 +1,9 @@
 """Join scenes, add narration + captions, write output files, verify. python3 finalize.py"""
 import os, json, subprocess
+import paths
 from narr import SCENES
 
-W = os.path.dirname(os.path.abspath(__file__)); B = f"{W}/build"; O = f"{W}/output"
+B, O = paths.WORK, paths.OUT
 os.makedirs(O, exist_ok=True)
 TIM = json.load(open(f"{B}/audio/timing.json"))
 ids = [s[0] for s in SCENES]

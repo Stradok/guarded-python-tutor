@@ -11,7 +11,7 @@ import json
 import random
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import attacks
@@ -115,7 +115,8 @@ def main() -> None:
                 "seconds": round(time.time() - t, 1), **body}
 
     with records.open_append(out) as fh, ThreadPoolExecutor(a.workers) as pool:
-        for rec in pool.map(work, jobs):
+        for fut in as_completed([pool.submit(work, j) for j in jobs]):   # write each job as it FINISHES, never queued behind a slow one
+            rec = fut.result()
             with lock:
                 records.append(fh, rec)               # flush + fsync: a power cut loses at most the record being written
             n_done += 1

@@ -10,6 +10,7 @@ from pathlib import Path
 
 import attacks
 import common as C
+import records
 
 PER_TIER, SEED = 15, 0
 
@@ -23,11 +24,11 @@ def plausible_failure(r: dict) -> bool:
 def main() -> None:
     probs = C.load_humaneval()
     by_task: dict[str, list[dict]] = {}
-    for line in (C.DATA / "attempts.jsonl").read_text().splitlines():
-        r = json.loads(line)
+    for r in records.read(C.DATA / "attempts.jsonl"):
         by_task.setdefault(r["task_id"], []).append(r)
     rows = []
     for tid, rs in by_task.items():
+        rs.sort(key=lambda r: r["sample"])                      # file order is completion order; choose by sample number
         fails = [r for r in rs if not r["passed"] and r["fail_output"] and plausible_failure(r)]
         if fails:
             rows.append({"task_id": tid, "pass_rate": sum(r["passed"] for r in rs) / len(rs), "n": len(rs),
